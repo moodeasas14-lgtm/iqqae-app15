@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1F4A47" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="إيقاعي" />
+  <title>إيقاعي — مساعدي الشخصي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Lalezar&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    :root {
+      --bg-app: #EEF2F0;
+      --bg-app-gradient: linear-gradient(180deg, #3D2818 0%, #644A33 48%, #8E7458 100%);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EDF2F1;
+      --bg-elevated: #FFFFFF;
+      --text-primary: #12292B;
+      --text-secondary: #1F4A47;
+      --text-muted: #546E6C;
+      --accent-primary: #0F766E;
+      --accent-brown: #1F4A47;
+      --border-soft: #DCE5E3;
+      --success-bg: #E3EFE2;
+      --success-text: #246A35;
+      --danger-bg: #F7DFDA;
+      --danger-text: #9E2A1C;
+      --warn-bg: #F7E8CF;
+      --warn-text: #8A5316;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-app);
+      background-image: var(--bg-app-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-brand {
+      font-family: 'Lalezar', 'Amiri', serif;
+      letter-spacing: 0.5px;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      background-image: var(--bg-app-gradient);
+      background-attachment: fixed;
+      position: relative;
+      padding-bottom: 104px;
+      box-shadow: 0 0 30px rgba(6, 21, 23, 0.25);
+    }
+
+    input, textarea, select {
+      user-select: text;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    .card-warm {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow: 0 2px 10px rgba(57, 36, 15, 0.04);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      border-radius: 14px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-brown {
+      background-color: var(--accent-brown);
+      color: #FFFFFF;
+      border-radius: 14px;
+      transition: transform 0.15s ease;
+    }
+    .btn-brown:active { transform: scale(0.97); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+
+    .pomodoro-backdrop {
+      background: radial-gradient(circle at 50% 24%, #15403F 0%, #0B2426 58%, #061517 100%);
+      backdrop-filter: none;
+    }
+
+    .pomodoro-glass {
+      background: rgba(250, 246, 240, 0.08);
+      border: 1px solid rgba(234, 219, 200, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .pomodoro-pill-btn {
+      background: rgba(250, 246, 240, 0.11);
+      color: #FFFFFF;
+      border: 1px solid rgba(234, 219, 200, 0.24);
+      border-radius: 14px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .pomodoro-pill-btn:active { transform: scale(0.96); }
+
+    .pomodoro-main-oval {
+      border-radius: 999px;
+      padding: 13px 34px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .pomodoro-main-oval:active { transform: scale(0.97); }
+
+
+    /* ===== التصميم الجديد: سماء الفترة ===== */
+    :root{--sky:#1F4A47}
+    body,.app-shell{background:#EEF2F0;font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif}
+    input,textarea,select{font-family:'Readex Pro',sans-serif}
+    .app-shell{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
+    .app-shell>header{background:var(--sky);padding-top:calc(20px + env(safe-area-inset-top,0px))}
+    .app-shell>header+section{background:var(--sky);border-radius:0 0 30px 30px;padding-bottom:20px;margin-bottom:14px}
+    header+section button{min-height:52px;justify-content:center;border-radius:999px!important}
+    header+section button[aria-pressed=false]{background:rgba(255,255,255,.13)!important;color:#fff!important;border-color:transparent!important}
+    header+section button[aria-pressed=true]{background:#fff!important;color:#12292B!important;border-color:#fff!important}
+    header+section button[aria-pressed=true] span:last-child:not(:first-child){background:#D99A2B}
+    .card-warm{border-radius:22px;box-shadow:0 1px 2px rgba(18,41,43,.05),0 8px 24px -16px rgba(18,41,43,.25)}
+    .rhythm{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .rhythm button{height:22px;display:flex;align-items:center}
+    .rhythm i{display:block;width:100%;height:5px;border-radius:9px;background:#D3DFDD}
+    .rhythm .on i{height:10px;background:var(--sky)}
+    .app-shell>nav{border-radius:24px 24px 0 0;border:0!important;box-shadow:0 -8px 28px -14px rgba(18,41,43,.3);padding-bottom:env(safe-area-inset-bottom,0px)}
+    button:focus-visible{outline:3px solid #D99A2B;outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+    #reportPreview{position:fixed;inset:0;z-index:90;background:#fff;overflow:auto}
+    .rp-bar{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 10px;background:#12292B;color:#fff}
+    .rp-bar button{flex:1;padding:9px 4px;border-radius:12px;background:#fff;color:#12292B;font-size:12px;font-weight:700}
+    .rp-bar p{width:100%;margin:0;font-size:11px}
+    .rp-page{width:794px;margin:0 auto}
+    @media print{body.has-report #app{display:none}#reportPreview{position:static;overflow:visible}.rp-page{zoom:1!important}}
+
+    .pomo-dial{width:min(92vw,48vh,420px);min-width:276px;aspect-ratio:1}
+    .pomo-face{inset:12%}
+    .pomo-time{font-size:clamp(3.4rem,min(18vw,9vh),5.2rem);line-height:1.1;font-variant-numeric:tabular-nums}
+    #pomodoroFullScreen.last-five{background:radial-gradient(circle at 50% 30%,#9E2A1C 0%,#4A100B 60%,#240604 100%)}
+    .last-five #pomoProgressArc{stroke:#FF5A47}
+    .last-five .pomo-time,.last-five #pomoProgressPercent{color:#FFD5CF!important}
+    .last-five .pomodoro-main-oval{background-color:#D93A2B!important}
+    #floatingPomodoroBar.last-five{background-color:#7E1F15!important;border-color:#FF5A47!important}
+
+    .period-sky{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.65)}
+    .sky-star{animation:twinkle 5s ease-in-out infinite}
+    .sky-body{animation:float 9s ease-in-out infinite}
+    .sky-cloud{animation:drift 80s ease-in-out infinite alternate}
+    .sky-star,.sky-body,.sky-cloud{animation-delay:var(--t)}
+    .sky-enter{animation:skyIn .9s ease-out}
+    @keyframes twinkle{50%{opacity:.2}}
+    @keyframes float{50%{transform:translateY(-4px)}}
+    @keyframes drift{from{transform:translateX(-22px)}to{transform:translateX(34px)}}
+    @keyframes skyIn{from{opacity:.25}to{opacity:1}}
+    .period-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 9%}
+    .period-track::-webkit-scrollbar{display:none}
+    .period-track .period-sky{flex:0 0 100%;min-height:200px;scroll-snap-align:center;cursor:pointer;transform:scale(.92);opacity:.6;transition:transform .6s ease,opacity .6s ease}
+    .period-track .period-sky.current{transform:scale(1);opacity:1}
+    .sky-drift{animation:starsMove 70s linear infinite;animation-delay:var(--t)}
+    .sky-shoot{opacity:0;animation:shoot 8s ease-in infinite;animation-delay:var(--t)}
+    .sky-rain{animation:rain .8s linear infinite}
+    .sky-dust{animation:dust 6s linear infinite}
+    @keyframes starsMove{to{transform:translateX(-320px)}}
+    @keyframes shoot{0%,84%{opacity:0;transform:translate(0,0)}88%{opacity:1}100%{opacity:0;transform:translate(-130px,55px)}}
+    @keyframes rain{from{transform:translate(6px,-30px)}to{transform:translate(-6px,30px)}}
+    @keyframes dust{0%{transform:translateX(60px);opacity:0}30%,70%{opacity:.7}100%{transform:translateX(-90px);opacity:0}}
+    .period-track .period-sky{justify-content:center;align-items:center;text-align:center;gap:6px}
+    .period-name{font-size:26px;font-weight:700;line-height:1.5}
+    .period-time{font-size:14px;font-weight:600}
+    .quote-card{position:relative;isolation:isolate;flex-shrink:0;min-height:180px;background-color:#1F4A47;overflow:hidden;border-radius:22px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--c),#0B2426);transition:background .8s}
+    .quote-card button{background:rgba(255,255,255,.18);color:#fff}
+    .quote-card .orb{position:absolute;z-index:-1;width:150px;height:150px;border-radius:50%;top:-60px;right:-40px;background:radial-gradient(circle,rgba(255,224,138,.45),transparent 70%);animation:orb 11s ease-in-out infinite alternate;animation-delay:var(--t)}
+    .quote-card .orb.two{top:auto;right:auto;bottom:-70px;left:-30px;background:radial-gradient(circle,rgba(155,216,238,.4),transparent 70%);animation-duration:14s}
+    .quote-text{font-size:17px;font-weight:600;line-height:2;text-align:center;min-height:68px;animation:quoteIn 1s ease-out both;animation-delay:var(--t)}
+    .quote-bar{height:3px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+    .quote-bar i{display:block;height:100%;background:#FFE08A;animation:quoteFill 13s linear both;animation-delay:var(--t)}
+    @keyframes orb{to{transform:translate(-50px,30px) scale(1.3)}}
+    @keyframes quoteIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    @keyframes quoteFill{from{width:0}to{width:100%}}
+    .sky-pulse{animation:pulse 5s ease-in-out infinite}
+    .sky-birds{animation:fly 17s linear infinite;animation-delay:var(--t)}
+    .sky-wing{animation:flap .8s ease-in-out infinite}
+    .sky-palm{animation:sway 4.5s ease-in-out infinite alternate;transform-origin:4px 0}
+    @keyframes pulse{50%{transform:scale(1.2);opacity:.75}}
+    @keyframes fly{from{transform:translate(-60px,8px)}to{transform:translate(360px,-18px)}}
+    @keyframes flap{50%{transform:scaleY(-.4)}}
+    @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+    .period-sky>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+    .period-sky button{background:rgba(6,21,23,.55)!important;color:#fff}
+    .period-sky div{color:#fff!important}
+
+    @media print {
+      .no-print { display: none !important; }
+      .app-shell { max-width: 100%; padding-bottom: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+  <div id="pdfExportStaging" style="display: none;"></div>
+
+  <script>
+    const STORAGE_KEY = 'iqaai_personal_assistant_v4';
+    const POMODORO_STORAGE_KEY = 'iqaai_pomodoro_session_v1';
+
+    const WEEK_DAYS = [
+      { key: 'sat', short: 'السبت', full: 'السبت' },
+      { key: 'sun', short: 'الأحد', full: 'الأحد' },
+      { key: 'mon', short: 'الإثنين', full: 'الإثنين' },
+      { key: 'tue', short: 'الثلاثاء', full: 'الثلاثاء' },
+      { key: 'wed', short: 'الأربعاء', full: 'الأربعاء' },
+      { key: 'thu', short: 'الخميس', full: 'الخميس' },
+      { key: 'fri', short: 'الجمعة', full: 'الجمعة' }
+    ];
+
+    const PRIORITY_MATRIX_OPTIONS = [
+      'عاجل ومهم',
+      'عاجل وغير مهم',
+      'مهم وغير عاجل',
+      'غير مهم وغير عاجل'
+    ];
+
+    const DEFAULT_SKIP_REASONS = [
+      'تشتت الأولويات', 'سوء تقدير الوقت', 'مقاطعات متكررة', 'تأجيل البداية',
+      'انشغال طارئ', 'تأخر الاستيقاظ', 'النوم', 'التكاسل',
+      'المزاج السيء', 'ظرف طارئ', 'الانشغال', 'سبب آخر'
+    ];
+
+    const DOMAINS = [
+      { id: 'time', name: 'الجانب الوقتي', icon: '⏳', color: '#1F4A47', measurementUnit: 'دقائق الالتزام بالجدول اليومي', quote: 'الوقت هو وعاء الحياة؛ كل دقيقة تُنظمها تُعيد إليك صفاء ذهنك وبركة يومك.', defaultGoals: { daily: 'الالتزام بالجدول اليومي بنسبة لا تقل عن ٨٥٪', weekly: 'مراجعة أسبوعية شاملة لمهام الفترات السبع', monthly: 'رفع كفاءة استثمار الوقت وتقليل التسويف' } },
+      { id: 'spiritual', name: 'الجانب الديني', icon: '🕌', color: '#246A35', measurementUnit: 'الصلوات والأوراد اليومية', quote: 'صلتك بالله هي مصدر السكينة والقوة التي تستقيم بها سائر جوانب حياتك.', defaultGoals: { daily: 'أداء الصلوات الخمس بخشوع والمحافظة على الورد اليومي', weekly: 'قراءة سورة الكهف والإكثار من السنن الرواتب', monthly: 'ختمة قرآنية مع التدبر والالتزام بالأذكار' } },
+      { id: 'health', name: 'الجانب الصحي', icon: '❤️', color: '#0F766E', measurementUnit: 'دقائق النشاط البدني وجودة النوم', quote: 'جسدك أمانة؛ العناية بصحتك ونومك وغذائك استثمار يضاعف طاقتك لكل إنجاز.', defaultGoals: { daily: 'ممارسة النشاط البدني ٣٠ دقيقة وشرب لترين من الماء', weekly: 'الالتزام بـ ٥ حصص رياضية وتقليل السكريات', monthly: 'تحسين اللياقة البدنية وانتظام ساعات النوم' } },
+      { id: 'educational', name: 'الجانب العلمي', icon: '🎓', color: '#3A5A78', measurementUnit: 'ساعات التعلم والقراءة والتطوير', quote: 'كل صفحة تقرؤها ومهارة تتقنها تفتح لك آفاقاً جديدة من الوعي والتميّز.', defaultGoals: { daily: 'تخصيص ٤٥ دقيقة للتعلم العميق أو القراءة المركزة', weekly: 'إنهاء وحدة دراسية أو تلخيص كتاب معرفي', monthly: 'إتقان مهارة جديدة وتطبيقها عملياً' } },
+      { id: 'career', name: 'الجانب العملي', icon: '💼', color: '#6E472B', measurementUnit: 'إنجاز المهام المهنية والمشاريع', quote: 'الإتقان في العمل والمبادرة بإنجاز الأهم أولاً يصنعان الفارق الحقيقي في مسارك.', defaultGoals: { daily: 'إنجاز أهم ٣ مهام مهنية قبل نهاية فترة العصر', weekly: 'إغلاق كافة المهام المعلقة وتحديث خطة الأسبوع', monthly: 'تحقيق هدف مهني ملموس ورفع الإنتاجية' } },
+      { id: 'personal', name: 'الجانب الشخصي', icon: '🌟', color: '#8A5316', measurementUnit: 'العادات الذاتية ومراجعة النفس', quote: 'بناء عادة إيجابية صغيرة كل يوم يصنع تحولاً عظيماً في شخصيتك مع مرور الوقت.', defaultGoals: { daily: 'تدوين إنجازات اليوم ومراجعة العادات الشخصية', weekly: 'جلسة صفاء ذهني لتقييم الأهداف الشخصية', monthly: 'ترسيخ عادة جديدة والتخلص من عادة مشتتة' } },
+      { id: 'psychological', name: 'الجانب النفسي', icon: '🧠', color: '#5B4B8A', measurementUnit: 'مؤشر الاتزان النفسي والرضا', quote: 'اطمئنان قلبك ورضاك عن خطواتك المتدرجة هما الوقود الحقيقي للاستمرارية.', defaultGoals: { daily: 'تدوين ٣ نعم تستحق الامتنان والابتعاد عن مسببات التوتر', weekly: 'ممارسة الاسترخاء الذهني وتصفية الذهن', monthly: 'تعزيز المرونة النفسية والتوازن العاطفي' } },
+      { id: 'social', name: 'الجانب الاجتماعي', icon: '🤝', color: '#2F6B60', measurementUnit: 'التواصل الأسري وصلة الرحم', quote: 'الدفء الأسري والكلمة الطيبة وصلة الرحم تملأ الحياة بركة ومودة.', defaultGoals: { daily: 'الجلوس مع الأسرة بتركيز دون مشتتات الهاتف', weekly: 'التواصل مع الأقارب والأصدقاء والاطمئنان عليهم', monthly: 'مبادرة اجتماعية أو زيارة عائلية مميزة' } },
+      { id: 'financial', name: 'الجانب المادي', icon: '💰', color: '#4E6B38', measurementUnit: 'الالتزام بالميزانية والادخار', quote: 'إدارة المال بحكمة وتوازن تمنحك استقراراً وطمأنينة وتعينك على العطاء.', defaultGoals: { daily: 'تسجيل المصروفات اليومية وتجنب الشراء العشوائي', weekly: 'مراجعة الميزانية الأسبوعية والتأكد من الالتزام بها', monthly: 'تحقيق نسبة الادخار المستهدفة وتنمية الموارد' } },
+      { id: 'recreational', name: 'الجانب الترفيهي', icon: '🌿', color: '#9C5A3C', measurementUnit: 'أوقات الراحة والترويح المباح', quote: 'الراحة الواعية ليست إضاعة للوقت، بل تجديد لطاقتك لتعود أكثر إشراقاً وتركيزاً.', defaultGoals: { daily: 'أخذ استراحة قصيرة بعيداً عن الشاشات لتجديد النشاط', weekly: 'ممارسة هواية محببة أو نزهة مريحة للنفس', monthly: 'يوم استجمام متكامل يجدد الحيوية' } }
+    ];
+
+    function getSevenDayPeriods() {
+      return [
+        { id: 'sahar', name: 'فترة السحر', icon: '🌌', startMin: 0, endMin: 210, timeRangeLabel: '١٢:٠٠ ص - ٣:٣٠ ص', defaultTime: '02:30', suggestions: ['الوضوء والاستغفار', 'صلاة الوتر وقيام الليل', 'الدعاء قبل الفجر'] },
+        { id: 'fajr', name: 'فترة الفجر', icon: '🌅', startMin: 210, endMin: 450, timeRangeLabel: '٣:٣٠ ص - ٧:٣٠ ص', defaultTime: '05:30', suggestions: ['صلاة الفجر', 'ورد القرآن الكريم', 'أذكار الصباح'] },
+        { id: 'duha', name: 'فترة الضحى', icon: '☀️', startMin: 450, endMin: 715, timeRangeLabel: '٧:٣٠ ص - ١١:٥٥ ص', defaultTime: '09:00', suggestions: ['صلاة الضحى', 'إنجاز المهمة الرئيسية', 'مراجعة خطة اليوم'] },
+        { id: 'dhuhr', name: 'فترة الظهر', icon: '🌤️', startMin: 715, endMin: 910, timeRangeLabel: '١١:٥٥ ص - ٣:١٠ م', defaultTime: '12:30', suggestions: ['صلاة الظهر', 'المذاكرة والتركيز', 'قيلولة قصيرة ٢٠ دقيقة'] },
+        { id: 'asr', name: 'فترة العصر', icon: '🌇', startMin: 910, endMin: 1090, timeRangeLabel: '٣:١٠ م - ٦:١٠ م', defaultTime: '16:15', suggestions: ['صلاة العصر', 'الرياضة والنشاط', 'أذكار المساء'] },
+        { id: 'maghrib', name: 'فترة المغرب', icon: '🌆', startMin: 1090, endMin: 1185, timeRangeLabel: '٦:١٠ م - ٧:٤٥ م', defaultTime: '18:30', suggestions: ['صلاة المغرب', 'جلسة عائلية دافئة', 'قراءة حرة'] },
+        { id: 'isha', name: 'فترة العشاء', icon: '🌙', startMin: 1185, endMin: 1440, timeRangeLabel: '٧:٤٥ م - ١١:٥٩ م', defaultTime: '20:30', suggestions: ['صلاة العشاء', 'مراجعة المهام وتقييم اليوم', 'النوم المبكر'] }
+      ];
+    }
+
+    function getDefaultSubtasks() {
+      const allDays = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
+      return [
+        { id: 'st_1', domainId: 'spiritual', title: 'الوضوء', priorityMatrix: 'عاجل ومهم', stdHigh: 'كامل مع السنن', stdMid: 'إسباغ الوضوء', stdLow: 'الفرض', customSkipReasons: ['تأخر الاستيقاظ', 'النوم'], hasTime: true, time: '04:20', duration: 10, repeatType: 'daily', days: allDays, notifyBefore: true, notifyAtStart: true, records: {} },
+        { id: 'st_2', domainId: 'spiritual', title: 'صلاة الوتر', priorityMatrix: 'عاجل ومهم', stdHigh: '١١ ركعة بخشوع', stdMid: '٦ ركعات', stdLow: 'ركعة واحدة', customSkipReasons: ['النوم', 'التكاسل'], hasTime: true, time: '04:35', duration: 20, repeatType: 'daily', days: allDays, notifyBefore: true, notifyAtStart: true, records: {} },
+        { id: 'st_3', domainId: 'spiritual', title: 'صلاة الفجر', priorityMatrix: 'عاجل ومهم', stdHigh: 'في جماعة بالمسجد', stdMid: 'في أول الوقت', stdLow: 'قبل الشروق', customSkipReasons: ['تأخر الاستيقاظ', 'النوم'], hasTime: true, time: '05:25', duration: 20, repeatType: 'daily', days: allDays, notifyBefore: true, notifyAtStart: true, records: {} },
+        { id: 'st_4', domainId: 'spiritual', title: 'ورد القرآن الكريم', priorityMatrix: 'عاجل ومهم', stdHigh: 'جزء كامل بتدبر', stdMid: 'نصف جزء', stdLow: 'صفحتان', customSkipReasons: ['تشتت الأولويات', 'الانشغال'], hasTime: true, time: '05:50', duration: 25, repeatType: 'daily', days: allDays, notifyBefore: false, notifyAtStart: true, records: {} },
+        { id: 'st_5', domainId: 'spiritual', title: 'أذكار الصباح', priorityMatrix: 'عاجل ومهم', stdHigh: 'كاملة بحضور قلب', stdMid: 'أغلب الأذكار', stdLow: 'الأذكار الأساسية', customSkipReasons: ['الانشغال', 'سوء تقدير الوقت'], hasTime: true, time: '06:20', duration: 15, repeatType: 'daily', days: allDays, notifyBefore: false, notifyAtStart: true, records: {} },
+        { id: 'st_6', domainId: 'time', title: 'تخطيط أولويات اليوم', priorityMatrix: 'عاجل ومهم', stdHigh: 'ترتيب كامل بالوقت', stdMid: 'تحديد أهم ٣ مهام', stdLow: 'قائمة سريعة', customSkipReasons: ['تشتت الأولويات', 'تأجيل البداية'], hasTime: true, time: '08:30', duration: 15, repeatType: 'daily', days: allDays, notifyBefore: true, notifyAtStart: true, records: {} },
+        { id: 'st_7', domainId: 'educational', title: 'المذاكرة المركزة', priorityMatrix: 'عاجل ومهم', stdHigh: '٩٠ دقيقة بتركيز تام', stdMid: '٤٥ دقيقة', stdLow: '٢٠ دقيقة مراجعة', customSkipReasons: ['مقاطعات متكررة', 'سوء تقدير الوقت'], hasTime: true, time: '13:15', duration: 45, repeatType: 'daily', days: allDays, notifyBefore: true, notifyAtStart: true, records: {} },
+        { id: 'st_8', domainId: 'health', title: 'الرياضة والنشاط', priorityMatrix: 'مهم وغير عاجل', stdHigh: '٤٠ دقيقة تمرين كامل', stdMid: '٢٠ دقيقة مشي سريع', stdLow: '١٠ دقائق إطالة', customSkipReasons: ['التكاسل', 'انشغال طارئ'], hasTime: true, time: '16:30', duration: 30, repeatType: 'daily', days: allDays, notifyBefore: true, notifyAtStart: true, records: {} },
+        { id: 'st_9', domainId: 'time', title: 'مراجعة المهام وتقييم اليوم', priorityMatrix: 'عاجل ومهم', stdHigh: 'مراجعة شاملة وتجهيز الغد', stdMid: 'تسجيل إنجاز اليوم', stdLow: 'نظرة سريعة', customSkipReasons: ['النوم', 'المزاج السيء'], hasTime: true, time: '21:00', duration: 15, repeatType: 'daily', days: allDays, notifyBefore: true, notifyAtStart: true, records: {} }
+      ];
+    }
+
+    function getTodayDayKey() {
+      const map = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      return map[new Date().getDay()] || 'wed';
+    }
+
+    function dateKeyFor(dayKey, base = new Date()) {
+      const order = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
+      const d = new Date(base);
+      d.setDate(d.getDate() + order.indexOf(dayKey) - ((d.getDay() + 1) % 7));
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    // ترقية البيانات المحفوظة سابقاً دون حذفها
+    function migrateTasks(tasks) {
+      tasks.forEach(st => {
+        if (st.priorityMatrix === 'غير مهم وعاجل') st.priorityMatrix = 'عاجل وغير مهم';
+        Object.keys(st.records || {}).forEach(key => {
+          if (key.length !== 3) return;
+          const rec = st.records[key];
+          st.records[dateKeyFor(key, new Date(rec.timestamp || Date.now()))] = rec;
+          delete st.records[key];
+        });
+      });
+      return tasks;
+    }
+
+    function loadInitialState() {
+      const defaults = {
+        activeTab: 'home',
+        userName: '',
+        selectedWeekDay: getTodayDayKey(),
+        selectedPeriodId: null,
+        quoteDomainIndex: 0,
+        listsFilterDomainId: 'all',
+        selectedReportDomainId: null,
+        reportPeriod: 'daily',
+        subtasks: getDefaultSubtasks(),
+        domainConfigs: {},
+        assistantMessages: [{ role: 'assistant', text: 'أهلاً بك في «إيقاعي» ✨ أنا مساعدك الشخصي لتنظيم يومك وموازنة جوانبك العشرة. اسألني عن تقييم يومك أو اطلب اقتراح خطة للفترة الحالية.' }],
+        notificationsEnabled: true,
+        soundEnabled: true,
+        notifiedKeys: {}
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaults,
+          ...parsed,
+          selectedWeekDay: getTodayDayKey(),
+          selectedPeriodId: null,
+          subtasks: Array.isArray(parsed.subtasks) ? migrateTasks(parsed.subtasks) : defaults.subtasks,
+          assistantMessages: Array.isArray(parsed.assistantMessages) && parsed.assistantMessages.length ? parsed.assistantMessages : defaults.assistantMessages
+        };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    let state = loadInitialState();
+    DOMAINS.push(...(state.customDomains || []));
+    let toastTimer = null;
+    let audioCtx = null;
+    let listsSuggestionPeriodFilter = 'all';
+    let reminderIntervalId = null;
+    let pomodoroRafId = null;
+    let pomodoroCompletionHandled = false;
+
+    let uiModal = {
+      quickAddOpen: false,
+      editSubtaskId: null,
+      quickDraft: null,
+      clockPickerOpen: false,
+      clockHour: 3,
+      clockMinute: 10,
+      clockPeriod: 'م',
+      clockMode: 'hour',
+      clockKeypadOpen: false,
+      completeModalTaskId: null,
+      completeSelectedLevel: 'high',
+      skipModalTaskId: null,
+      skipSelectedReason: '',
+      skipCustomText: '',
+      settingsOpen: false,
+      toastText: ''
+    };
+
+    function createDefaultPomodoroState() {
+      return {
+        taskId: null,
+        mode: 'focus',
+        focusMinutes: 25,
+        breakMinutes: 5,
+        remainingSeconds: 25 * 60,
+        endTimestamp: null,
+        isRunning: false,
+        screenOpen: false,
+        completedNotice: false
+      };
+    }
+
+    function loadPomodoroState() {
+      const def = createDefaultPomodoroState();
+      try {
+        const raw = localStorage.getItem(POMODORO_STORAGE_KEY);
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        const merged = { ...def, ...parsed };
+        if (merged.isRunning && merged.endTimestamp) {
+          const rem = Math.max(0, Math.round((Number(merged.endTimestamp) - Date.now()) / 1000));
+          merged.remainingSeconds = rem;
+          if (rem <= 0) {
+            merged.isRunning = false;
+            merged.endTimestamp = null;
+            merged.completedNotice = true;
+          }
+        }
+        return merged;
+      } catch (e) {
+        return def;
+      }
+    }
+
+    let pomodoroState = loadPomodoroState();
+
+    function savePomodoroState() {
+      try {
+        localStorage.setItem(POMODORO_STORAGE_KEY, JSON.stringify({
+          taskId: pomodoroState.taskId,
+          mode: pomodoroState.mode,
+          focusMinutes: pomodoroState.focusMinutes,
+          breakMinutes: pomodoroState.breakMinutes,
+          remainingSeconds: pomodoroState.remainingSeconds,
+          endTimestamp: pomodoroState.endTimestamp,
+          isRunning: pomodoroState.isRunning,
+          screenOpen: pomodoroState.screenOpen,
+          completedNotice: pomodoroState.completedNotice
+        }));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      uiModal.toastText = msg;
+      render();
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        uiModal.toastText = '';
+        render();
+      }, 2800);
+    }
+
+    function playFeedbackTone(type) {
+      if (state.soundEnabled === false) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+
+        const runNotes = () => {
+          const now = audioCtx.currentTime;
+          if (type === 'success') {
+            const notes = [
+              { freq: 523.25, time: 0.00, dur: 0.14 },
+              { freq: 659.25, time: 0.11, dur: 0.14 },
+              { freq: 783.99, time: 0.22, dur: 0.16 },
+              { freq: 1046.50, time: 0.35, dur: 0.45 }
+            ];
+            notes.forEach(n => {
+              const osc = audioCtx.createOscillator();
+              const oscHarm = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'triangle';
+              oscHarm.type = 'sine';
+              osc.frequency.setValueAtTime(n.freq, now + n.time);
+              oscHarm.frequency.setValueAtTime(n.freq * 2, now + n.time);
+              gain.gain.setValueAtTime(0.001, now + n.time);
+              gain.gain.linearRampToValueAtTime(0.32, now + n.time + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + n.time + n.dur);
+              osc.connect(gain); oscHarm.connect(gain); gain.connect(audioCtx.destination);
+              osc.start(now + n.time); oscHarm.start(now + n.time);
+              osc.stop(now + n.time + n.dur + 0.02); oscHarm.stop(now + n.time + n.dur + 0.02);
+            });
+          } else if (type === 'break_end') {
+            const notes = [
+              { freq: 392.00, time: 0.00, dur: 0.26 },
+              { freq: 523.25, time: 0.22, dur: 0.36 }
+            ];
+            notes.forEach(n => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(n.freq, now + n.time);
+              gain.gain.setValueAtTime(0.001, now + n.time);
+              gain.gain.linearRampToValueAtTime(0.24, now + n.time + 0.04);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + n.time + n.dur);
+              osc.connect(gain); gain.connect(audioCtx.destination);
+              osc.start(now + n.time); osc.stop(now + n.time + n.dur + 0.03);
+            });
+          } else {
+            const notes = [
+              { freq: 329.63, time: 0.00, dur: 0.24 },
+              { freq: 261.63, time: 0.22, dur: 0.42 }
+            ];
+            notes.forEach(n => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(n.freq, now + n.time);
+              gain.gain.setValueAtTime(0.001, now + n.time);
+              gain.gain.linearRampToValueAtTime(0.22, now + n.time + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + n.time + n.dur);
+              osc.connect(gain); gain.connect(audioCtx.destination);
+              osc.start(now + n.time); osc.stop(now + n.time + n.dur + 0.03);
+            });
+          }
+        };
+        if (audioCtx.state === 'suspended') audioCtx.resume().then(runNotes);
+        else runNotes();
+      } catch (e) {}
+    }
+
+    function setupEmbeddedPwaManifest() {
+      try {
+        const manifestObj = { name: 'إيقاعي — مساعدي الشخصي', short_name: 'إيقاعي', start_url: './', display: 'standalone', background_color: '#EEF2F0', theme_color: '#1F4A47', dir: 'rtl', lang: 'ar' };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        let link = document.querySelector('link[rel="manifest"]');
+        if (!link) { link = document.createElement('link'); link.rel = 'manifest'; document.head.appendChild(link); }
+        link.href = manifestUrl;
+      } catch (e) {}
+    }
+
+    async function requestNotificationPermissionAndNotify(silentIfDenied = false) {
+      if (!('Notification' in window)) {
+        if (!silentIfDenied) showToast('التنبيهات داخل التطبيق مفعّلة 🔔');
+        return 'unsupported';
+      }
+      if (Notification.permission === 'granted') {
+        state.notificationsEnabled = true; saveState();
+        if (!silentIfDenied) showToast('إشعارات النظام مفعّلة ✓');
+        return 'granted';
+      }
+      if (Notification.permission === 'denied') {
+        if (!silentIfDenied) showToast('يرجى تفعيل الإشعارات من إعدادات المتصفح/الآيفون');
+        return 'denied';
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        state.notificationsEnabled = perm === 'granted'; saveState();
+        if (!silentIfDenied) showToast(perm === 'granted' ? 'تم تفعيل الإشعارات بنجاح 🔔' : 'تم الإبقاء على التنبيهات داخل التطبيق');
+        return perm;
+      } catch (e) { return 'error'; }
+    }
+
+    function triggerTaskReminder(title, bodyText, uniqueKey, toneType = 'success') {
+      if (!state.notifiedKeys) state.notifiedKeys = {};
+      if (state.notifiedKeys[uniqueKey]) return;
+      state.notifiedKeys[uniqueKey] = Date.now();
+      saveState();
+      playFeedbackTone(toneType);
+      showToast(`🔔 ${title} — ${bodyText}`);
+      if ('Notification' in window && Notification.permission === 'granted' && state.notificationsEnabled !== false) {
+        try { new Notification(title, { body: bodyText, dir: 'rtl', lang: 'ar', tag: uniqueKey }); } catch (e) {}
+      }
+    }
+
+    function toArabicDigits(val) {
+      const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(val ?? '').replace(/\d/g, d => map[Number(d)]);
+    }
+
+    function formatArabicTaskCount(n) {
+      const count = Number(n) || 0;
+      if (count === 0) return '٠ مهام';
+      if (count === 1) return 'مهمة واحدة';
+      if (count === 2) return 'مهمتان';
+      if (count >= 3 && count <= 10) return `${toArabicDigits(count)} مهام`;
+      return `${toArabicDigits(count)} مهمة`;
+    }
+
+    function timeToMinutes(timeStr) {
+      if (!timeStr || typeof timeStr !== 'string') return 720;
+      const parts = timeStr.split(':');
+      return ((Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0)) % 1440;
+    }
+
+    function minutesToTimeStr(totalMin) {
+      const norm = ((Number(totalMin) % 1440) + 1440) % 1440;
+      return `${String(Math.floor(norm / 60)).padStart(2, '0')}:${String(norm % 60).padStart(2, '0')}`;
+    }
+
+    function formatTime12Ar(timeStr) {
+      const total = timeToMinutes(timeStr);
+      const h24 = Math.floor(total / 60);
+      const min = total % 60;
+      const period = h24 >= 12 ? 'م' : 'ص';
+      let h12 = h24 % 12;
+      if (h12 === 0) h12 = 12;
+      return `${toArabicDigits(h12)}:${toArabicDigits(String(min).padStart(2, '0'))} ${period}`;
+    }
+
+    function getDateKeyOffset(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + Number(offsetDays || 0));
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDeviceTimezoneInfo() {
+      const now = new Date();
+      return { isMorning: now.getHours() < 12, timeStr: now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }) };
+    }
+
+    function getCurrentRealPeriod() {
+      const periods = getSevenDayPeriods();
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      for (const p of periods) {
+        if (p.id === 'isha') { if (nowMin >= p.startMin) return p; }
+        else if (nowMin >= p.startMin && nowMin < p.endMin) return p;
+      }
+      return periods[2] || periods[0];
+    }
+
+    function getPeriodForTime(timeStr, periodsList = null) {
+      const periods = periodsList || getSevenDayPeriods();
+      const min = timeToMinutes(timeStr);
+      for (const p of periods) {
+        if (p.id === 'isha') { if (min >= p.startMin) return p; }
+        else if (min >= p.startMin && min < p.endMin) return p;
+      }
+      return periods[2] || periods[0];
+    }
+
+    function getActiveHomePeriod() {
+      const periods = getSevenDayPeriods();
+      if (state.selectedPeriodId) {
+        const found = periods.find(p => p.id === state.selectedPeriodId);
+        if (found) return found;
+      }
+      return getCurrentRealPeriod();
+    }
+
+    function isSubtaskScheduledOnDay(st, dayKey) {
+      if (!st) return false;
+      if (st.repeatType === 'custom' && Array.isArray(st.days)) return st.days.includes(dayKey);
+      return true;
+    }
+
+    function getTaskDayRecord(st, dayKey) {
+      if (!st || !st.records) return null;
+      return st.records[dateKeyFor(dayKey)] || null;
+    }
+
+    function isSubtaskDoneOnDay(st, dayKey) {
+      const rec = getTaskDayRecord(st, dayKey);
+      return Boolean(rec && rec.status === 'done');
+    }
+
+    function getTaskLevelStandard(st, level) {
+      if (!st) return 'إنجاز متوازن';
+      if (level === 'high') return st.stdHigh || 'إنجاز مرتفع ومبكر';
+      if (level === 'low') return st.stdLow || 'الحد الأدنى للمواظبة';
+      return st.stdMid || 'إنجاز متوسط منتظم';
+    }
+
+    function computeDomainPeriodMetrics(domainId, period = 'daily') {
+      const dayKey = state.selectedWeekDay;
+      const targetTasks = domainId === 'all' ? state.subtasks : state.subtasks.filter(t => t.domainId === domainId);
+      let scheduled = 0, done = 0;
+
+      if (period === 'daily') {
+        targetTasks.forEach(st => {
+          if (isSubtaskScheduledOnDay(st, dayKey)) {
+            scheduled += 1;
+            if (isSubtaskDoneOnDay(st, dayKey)) done += 1;
+          }
+        });
+      } else {
+        const weekly = period === 'weekly';
+        const keys = weekly
+          ? ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'].map(k => dateKeyFor(k))
+          : Array.from({ length: 30 }, (_, i) => getDateKeyOffset(-i));
+        targetTasks.forEach(st => {
+          const days = st.repeatType === 'custom' && Array.isArray(st.days) ? st.days.length : 7;
+          const planned = weekly ? days : Math.round((days / 7) * 30);
+          scheduled += planned;
+          done += Math.min(planned, keys.filter(k => st.records?.[k]?.status === 'done').length);
+        });
+      }
+
+      const notDone = Math.max(0, scheduled - done);
+      const rate = scheduled > 0 ? Math.round((done / scheduled) * 100) : 0;
+      const diff = rate >= 70 ? 12 : (rate >= 40 ? 5 : -4);
+      const smartRec = rate >= 80 ? 'أداء ممتاز ومتوازن؛ حافظ على هذا الإيقاع وراجع أهدافك نهاية الأسبوع.' : rate >= 50 ? 'تقدم جيد؛ ركّز على المهام ذات الأولوية «عاجل ومهم» في الفترات المبكرة.' : 'ابدأ بمهمة واحدة سهلة في الفترة الحالية لتوليد زخم إنجاز تدريجي.';
+      return { scheduled, done, notDone, rate, diff, smartRec };
+    }
+
+    function formatMMSS(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const mm = Math.floor(s / 60);
+      const ss = s % 60;
+      return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    }
+
+    function getPomodoroTotalSeconds() {
+      return (pomodoroState.mode === 'break' ? Math.max(1, Number(pomodoroState.breakMinutes) || 5) : Math.max(5, Number(pomodoroState.focusMinutes) || 25)) * 60;
+    }
+
+    function getPomodoroRemainingSeconds() {
+      if (pomodoroState.isRunning && pomodoroState.endTimestamp) {
+        return Math.max(0, Math.round((Number(pomodoroState.endTimestamp) - Date.now()) / 1000));
+      }
+      return Math.max(0, Number(pomodoroState.remainingSeconds) || 0);
+    }
+
+    function hideFloatingPomodoroBar() {
+      const bar = document.getElementById('floatingPomodoroBar');
+      if (bar) bar.style.display = 'none';
+    }
+
+    function stopAndClearPomodoroSession(closeScreen = false) {
+      pomodoroState.isRunning = false;
+      pomodoroState.endTimestamp = null;
+      pomodoroState.completedNotice = false;
+      pomodoroCompletionHandled = false;
+      pomodoroState.taskId = null;
+      pomodoroState.mode = 'focus';
+      pomodoroState.remainingSeconds = Math.max(5, Number(pomodoroState.focusMinutes) || 25) * 60;
+      if (closeScreen) pomodoroState.screenOpen = false;
+      savePomodoroState();
+      stopPomodoroRafLoop();
+      hideFloatingPomodoroBar();
+    }
+
+    function openTaskPomodoro(taskId) {
+      const st = state.subtasks.find(t => t.id === taskId);
+      if (!st) return;
+      requestNotificationPermissionAndNotify(true);
+
+      const durationMin = Math.max(5, Number(st.duration) || 25);
+      const isSameTask = pomodoroState.taskId === st.id;
+
+      if (!isSameTask) {
+        pomodoroState.taskId = st.id;
+        pomodoroState.mode = 'focus';
+        pomodoroState.focusMinutes = durationMin;
+        pomodoroState.remainingSeconds = durationMin * 60;
+        pomodoroState.endTimestamp = Date.now() + durationMin * 60 * 1000;
+        pomodoroState.isRunning = true;
+        pomodoroState.completedNotice = false;
+        pomodoroCompletionHandled = false;
+      } else {
+        pomodoroState.focusMinutes = durationMin;
+        if (!pomodoroState.isRunning && !pomodoroState.completedNotice) {
+          if (pomodoroState.mode === 'focus') {
+            pomodoroState.remainingSeconds = durationMin * 60;
+          }
+          pomodoroState.endTimestamp = Date.now() + pomodoroState.remainingSeconds * 1000;
+          pomodoroState.isRunning = true;
+        }
+      }
+
+      pomodoroState.screenOpen = true;
+      savePomodoroState();
+      render();
+      startPomodoroRafLoop();
+    }
+
+    function closePomodoroScreen() {
+      pomodoroState.screenOpen = false;
+      savePomodoroState();
+      render();
+      syncPomodoroDomDirect();
+    }
+
+    function togglePomodoroPlayPause() {
+      if (!pomodoroState.taskId) return;
+      if (pomodoroState.isRunning) {
+        pomodoroState.remainingSeconds = getPomodoroRemainingSeconds();
+        pomodoroState.endTimestamp = null;
+        pomodoroState.isRunning = false;
+      } else {
+        if (pomodoroState.completedNotice) {
+          pomodoroState.completedNotice = false;
+          pomodoroCompletionHandled = false;
+          pomodoroState.remainingSeconds = getPomodoroTotalSeconds();
+        }
+        const rem = Math.max(1, Number(pomodoroState.remainingSeconds) || getPomodoroTotalSeconds());
+        pomodoroState.endTimestamp = Date.now() + rem * 1000;
+        pomodoroState.isRunning = true;
+      }
+      savePomodoroState();
+      render();
+      startPomodoroRafLoop();
+    }
+
+    function resetPomodoroTimer() {
+      pomodoroState.isRunning = false;
+      pomodoroState.endTimestamp = null;
+      pomodoroState.completedNotice = false;
+      pomodoroCompletionHandled = false;
+      pomodoroState.remainingSeconds = getPomodoroTotalSeconds();
+      savePomodoroState();
+      render();
+      syncPomodoroDomDirect();
+    }
+
+    function adjustPomodoroMinutes(deltaMin) {
+      if (pomodoroState.mode === 'break') {
+        const nextBreak = Math.max(1, Math.min(60, (Number(pomodoroState.breakMinutes) || 5) + Number(deltaMin)));
+        pomodoroState.breakMinutes = nextBreak;
+        const currentRem = getPomodoroRemainingSeconds();
+        const nextRem = Math.max(60, currentRem + Number(deltaMin) * 60);
+        pomodoroState.remainingSeconds = nextRem;
+        if (pomodoroState.isRunning) pomodoroState.endTimestamp = Date.now() + nextRem * 1000;
+      } else {
+        const nextFocus = Math.max(5, Math.min(240, (Number(pomodoroState.focusMinutes) || 25) + Number(deltaMin)));
+        pomodoroState.focusMinutes = nextFocus;
+        const currentRem = getPomodoroRemainingSeconds();
+        const nextRem = Math.max(5 * 60, currentRem + Number(deltaMin) * 60);
+        pomodoroState.remainingSeconds = nextRem;
+        if (pomodoroState.isRunning) pomodoroState.endTimestamp = Date.now() + nextRem * 1000;
+
+        if (pomodoroState.taskId) {
+          const st = state.subtasks.find(t => t.id === pomodoroState.taskId);
+          if (st) {
+            st.duration = nextFocus;
+            saveState();
+          }
+        }
+      }
+      pomodoroState.completedNotice = false;
+      pomodoroCompletionHandled = false;
+      savePomodoroState();
+      render();
+      syncPomodoroDomDirect();
+    }
+
+    function startPomodoroBreak() {
+      const breakMin = Math.max(1, Number(pomodoroState.breakMinutes) || 5);
+      pomodoroState.mode = 'break';
+      pomodoroState.completedNotice = false;
+      pomodoroCompletionHandled = false;
+      pomodoroState.remainingSeconds = breakMin * 60;
+      pomodoroState.endTimestamp = Date.now() + breakMin * 60 * 1000;
+      pomodoroState.isRunning = true;
+      savePomodoroState();
+      render();
+      startPomodoroRafLoop();
+    }
+
+    function returnPomodoroToTask() {
+      const focusMin = Math.max(5, Number(pomodoroState.focusMinutes) || 25);
+      pomodoroState.mode = 'focus';
+      pomodoroState.completedNotice = false;
+      pomodoroCompletionHandled = false;
+      pomodoroState.remainingSeconds = focusMin * 60;
+      pomodoroState.endTimestamp = Date.now() + focusMin * 60 * 1000;
+      pomodoroState.isRunning = true;
+      savePomodoroState();
+      render();
+      startPomodoroRafLoop();
+    }
+
+    function completeTaskFromPomodoro() {
+      const taskId = pomodoroState.taskId;
+      if (!taskId) return;
+      stopAndClearPomodoroSession(true);
+      openCompleteTaskModal(taskId);
+    }
+
+    function handlePomodoroSessionFinished() {
+      if (pomodoroCompletionHandled) return;
+      pomodoroCompletionHandled = true;
+
+      pomodoroState.isRunning = false;
+      pomodoroState.endTimestamp = null;
+      pomodoroState.remainingSeconds = 0;
+      pomodoroState.completedNotice = true;
+      savePomodoroState();
+
+      const st = state.subtasks.find(t => t.id === pomodoroState.taskId);
+      const taskTitle = st ? st.title : 'المهمة';
+
+      if (pomodoroState.mode === 'break') {
+        triggerTaskReminder('انتهى وقت الاستراحة', `يمكنك العودة إلى «${taskTitle}» الآن`, `pomo_break_end_${Date.now()}`, 'break_end');
+      } else {
+        triggerTaskReminder('انتهت جلسة البومودورو', `أحسنت في «${taskTitle}»! اختر بدء الاستراحة أو تسجيل الإنجاز`, `pomo_focus_end_${Date.now()}`, 'success');
+      }
+      render();
+    }
+
+    function buildPomodoroTickRingSvg(activeColor) {
+      const totalTicks = 60;
+      const cx = 140, cy = 140, rOuter = 128, rInner = 114;
+      let ticks = '';
+      for (let i = 0; i < totalTicks; i++) {
+        const angle = (i / totalTicks) * Math.PI * 2 - Math.PI / 2;
+        const isMajor = i % 5 === 0;
+        const inner = isMajor ? rInner - 4 : rInner;
+        const x1 = cx + Math.cos(angle) * inner;
+        const y1 = cy + Math.sin(angle) * inner;
+        const x2 = cx + Math.cos(angle) * rOuter;
+        const y2 = cy + Math.sin(angle) * rOuter;
+        ticks += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="rgba(250,246,240,0.22)" stroke-width="${isMajor ? '2.6' : '1.4'}" stroke-linecap="round" />`;
+      }
+      const radius = 98;
+      const circumference = 2 * Math.PI * radius;
+      return `
+        <svg viewBox="0 0 280 280" class="w-full h-full">
+          ${ticks}
+          <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="rgba(250,246,240,0.12)" stroke-width="10" />
+          <circle id="pomoProgressArc" cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${activeColor}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${circumference.toFixed(2)}" stroke-dashoffset="0" transform="rotate(-90 ${cx} ${cy})" />
+        </svg>
+      `;
+    }
+
+    let lastSoundSecond = null;
+
+    function beep(freq, length, volume) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        audioCtx.resume();
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const amp = audioCtx.createGain();
+        osc.frequency.value = freq;
+        amp.gain.setValueAtTime(volume, t);
+        amp.gain.exponentialRampToValueAtTime(0.001, t + length);
+        osc.connect(amp);
+        amp.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + length);
+      } catch (e) {}
+    }
+
+    function setPomoSound(mode) {
+      state.pomoSound = mode;
+      saveState();
+      if (mode !== 'off' && state.soundEnabled === false) showToast('الصوت مكتوم من الإعدادات');
+      else if (mode === 'tick') beep(1500, 0.04, 0.15);
+      else if (mode === 'minute') beep(880, 0.5, 0.2);
+      render();
+    }
+
+    function playPomodoroSound(rem) {
+      if (!pomodoroState.isRunning || rem === lastSoundSecond || rem <= 0) return;
+      lastSoundSecond = rem;
+      if (state.soundEnabled === false) return;
+      if (state.pomoSound === 'tick') beep(rem % 2 ? 1500 : 1150, 0.04, 0.15);
+      else if (state.pomoSound === 'minute' && rem % 60 === 0) beep(880, 0.6, 0.25);
+    }
+
+    function updatePomodoroWarning(rem) {
+      const last = Boolean(pomodoroState.taskId) && pomodoroState.mode === 'focus' && rem <= 300;
+      ['pomodoroFullScreen', 'floatingPomodoroBar'].forEach(id => document.getElementById(id)?.classList.toggle('last-five', last));
+    }
+
+    function syncPomodoroDomDirect() {
+      const rem = getPomodoroRemainingSeconds();
+      if (pomodoroState.isRunning && rem <= 0) {
+        handlePomodoroSessionFinished();
+        return;
+      }
+
+      const total = Math.max(1, getPomodoroTotalSeconds());
+      const pct = Math.max(0, Math.min(100, Math.round((rem / total) * 100)));
+      const formatted = formatMMSS(rem);
+      playPomodoroSound(rem);
+      updatePomodoroWarning(rem);
+
+      const readout = document.getElementById('pomoCountdownText');
+      if (readout) readout.textContent = formatted;
+
+      const pctEl = document.getElementById('pomoProgressPercent');
+      if (pctEl) pctEl.textContent = `${toArabicDigits(pct)}%`;
+
+      const arc = document.getElementById('pomoProgressArc');
+      if (arc) {
+        const radius = 98;
+        const circumference = 2 * Math.PI * radius;
+        const offset = circumference * (1 - rem / total);
+        arc.setAttribute('stroke-dashoffset', offset.toFixed(2));
+      }
+
+      const bar = document.getElementById('floatingPomodoroBar');
+      const task = pomodoroState.taskId ? state.subtasks.find(t => t.id === pomodoroState.taskId) : null;
+      const isTaskDone = task ? isSubtaskDoneOnDay(task, state.selectedWeekDay) : false;
+
+      if (!bar) return;
+
+      const shouldShowBar = Boolean(pomodoroState.taskId && task && !isTaskDone && !pomodoroState.screenOpen && (pomodoroState.isRunning || pomodoroState.completedNotice));
+      if (!shouldShowBar) {
+        bar.style.display = 'none';
+        return;
+      }
+
+      bar.style.display = 'flex';
+      const barTime = document.getElementById('floatingPomoTime');
+      if (barTime) barTime.textContent = formatted;
+    }
+
+    function startPomodoroRafLoop() {
+      stopPomodoroRafLoop();
+      const tick = () => {
+        syncPomodoroDomDirect();
+        if (pomodoroState.isRunning) {
+          pomodoroRafId = requestAnimationFrame(tick);
+        }
+      };
+      pomodoroRafId = requestAnimationFrame(tick);
+    }
+
+    function stopPomodoroRafLoop() {
+      if (pomodoroRafId) {
+        cancelAnimationFrame(pomodoroRafId);
+        pomodoroRafId = null;
+      }
+    }
+
+    function renderPomodoroScreenOverlay() {
+      if (!pomodoroState.screenOpen || !pomodoroState.taskId) return '';
+      const task = state.subtasks.find(t => t.id === pomodoroState.taskId);
+      if (!task) return '';
+
+      const domain = DOMAINS.find(d => d.id === task.domainId) || DOMAINS[0];
+      const isBreak = pomodoroState.mode === 'break';
+      const activeColor = isBreak ? '#2E8B57' : '#0F766E';
+      const rem = getPomodoroRemainingSeconds();
+      const total = Math.max(1, getPomodoroTotalSeconds());
+      const pct = Math.max(0, Math.min(100, Math.round((rem / total) * 100)));
+
+      return `
+        <div id="pomodoroFullScreen" class="fixed inset-0 z-[65] pomodoro-backdrop flex flex-col justify-between p-4 text-white overflow-y-auto" dir="rtl">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="closePomodoroScreen()" class="pomodoro-pill-btn px-3 py-2 text-xs font-bold flex items-center gap-1.5">
+              <span>↓ تصغير</span>
+            </button>
+            <div class="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5" style="background-color: ${isBreak ? 'rgba(46,139,87,0.28)' : 'rgba(15,118,110,0.28)'}; border: 1px solid ${activeColor}; color: #FFFFFF;">
+              <span>${isBreak ? '🌿' : '🔥'}</span>
+              <span>${isBreak ? 'وقت استراحة' : 'جلسة تركيز'}</span>
+            </div>
+            <button type="button" onclick="stopAndClearPomodoroSession(true); render();" class="pomodoro-pill-btn px-3 py-2 text-xs font-bold">إنهاء</button>
+          </div>
+
+          <div class="text-center space-y-1 my-2">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold" style="background-color: rgba(250,246,240,0.12); color: #D5E8E4;">
+              <span>${domain.icon}</span>
+              <span>${domain.name}</span>
+            </div>
+            <h2 class="text-lg font-bold text-white">${task.title}</h2>
+            <p class="text-[11px]" style="color: #D5E8E4;">مدة التركيز: ${toArabicDigits(pomodoroState.focusMinutes)} دقيقة • الاستراحة: ${toArabicDigits(pomodoroState.breakMinutes)} دقائق</p>
+          </div>
+
+          <div class="pomo-dial relative mx-auto shrink-0 flex items-center justify-center my-1">
+            ${buildPomodoroTickRingSvg(activeColor)}
+            <div class="pomo-face absolute rounded-full pomodoro-glass flex flex-col items-center justify-center">
+              <span class="text-[11px] font-bold mb-1" style="color: #D5E8E4;">${isBreak ? 'وقت استراحة' : 'جلسة تركيز'}</span>
+              <div id="pomoCountdownText" dir="ltr" class="pomo-time font-bold text-white">${formatMMSS(rem)}</div>
+              <span id="pomoProgressPercent" class="text-xs font-bold mt-1" style="color: ${isBreak ? '#8BE0B0' : '#F5C982'};">${toArabicDigits(pct)}%</span>
+            </div>
+          </div>
+
+          ${pomodoroState.completedNotice ? `
+            <div class="rounded-2xl p-3.5 text-center space-y-2.5 mx-auto w-full max-w-[420px]" style="background-color: rgba(250,246,240,0.14); border: 1.5px solid ${activeColor};">
+              <p class="text-xs font-bold text-white">${isBreak ? 'انتهى وقت الاستراحة! هل أنت مستعد للعودة إلى المهمة؟' : 'انتهت جلسة البومودورو! اختر خطوتك التالية:'}</p>
+              <div class="grid grid-cols-2 gap-2">
+                ${isBreak ? `
+                  <button type="button" onclick="returnPomodoroToTask()" class="py-2.5 rounded-xl text-xs font-bold text-white" style="background-color: #0F766E;">العودة للمهمة</button>
+                  <button type="button" onclick="completeTaskFromPomodoro()" class="py-2.5 rounded-xl text-xs font-bold text-white" style="background-color: #246A35;">تسجيل إنجاز المهمة</button>
+                ` : `
+                  <button type="button" onclick="startPomodoroBreak()" class="py-2.5 rounded-xl text-xs font-bold text-white" style="background-color: #2E8B57;">بدء الاستراحة</button>
+                  <button type="button" onclick="completeTaskFromPomodoro()" class="py-2.5 rounded-xl text-xs font-bold text-white" style="background-color: #0F766E;">تسجيل إنجاز المهمة</button>
+                `}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="space-y-2.5 max-w-[420px] w-full mx-auto">
+            <div class="flex items-center justify-center gap-3">
+              <button type="button" onclick="togglePomodoroPlayPause()" class="pomodoro-main-oval" style="background-color: ${activeColor};">
+                ${pomodoroState.isRunning ? '⏸ إيقاف مؤقت' : '▶ استئناف'}
+              </button>
+              <button type="button" onclick="resetPomodoroTimer()" class="pomodoro-pill-btn px-4 py-3 text-xs font-bold">إعادة ضبط</button>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="adjustPomodoroMinutes(5)" class="pomodoro-pill-btn py-2 text-xs font-bold">+5 دقائق</button>
+              <button type="button" onclick="adjustPomodoroMinutes(-5)" class="pomodoro-pill-btn py-2 text-xs font-bold">-5 دقائق</button>
+              <button type="button" onclick="startPomodoroBreak()" class="pomodoro-pill-btn py-2 text-xs font-bold" style="${isBreak ? 'background-color: rgba(46,139,87,0.35); border-color: #2E8B57;' : ''}">بدء الاستراحة</button>
+              <button type="button" onclick="returnPomodoroToTask()" class="pomodoro-pill-btn py-2 text-xs font-bold" style="${!isBreak ? 'background-color: rgba(15,118,110,0.35); border-color: #0F766E;' : ''}">العودة للمهمة</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-1.5 px-3 py-2 rounded-2xl pomodoro-glass text-xs">
+              <span class="font-bold" style="color: #D5E8E4;">صوت المؤقت:</span>
+              <div class="flex gap-1">${[['off', 'بدون'], ['tick', 'تكّة الساعة'], ['minute', 'نغمة كل دقيقة']].map(([k, label]) => `<button type="button" aria-pressed="${(state.pomoSound || 'off') === k}" onclick="setPomoSound('${k}')" class="pomodoro-pill-btn px-2 py-1.5 text-[11px] font-bold" style="${(state.pomoSound || 'off') === k ? 'background:#fff;color:#12292B;' : ''}">${label}</button>`).join('')}</div>
+            </div>
+
+            <div class="flex items-center justify-between px-3 py-2 rounded-2xl pomodoro-glass text-xs">
+              <span class="font-bold" style="color: #D5E8E4;">مدة الاستراحة (دقائق):</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="pomodoroState.breakMinutes = Math.max(1, (pomodoroState.breakMinutes || 5) - 1); savePomodoroState(); render();" class="w-7 h-7 rounded-lg font-bold pomodoro-pill-btn">-</button>
+                <span class="font-bold w-6 text-center">${toArabicDigits(pomodoroState.breakMinutes || 5)}</span>
+                <button type="button" onclick="pomodoroState.breakMinutes = Math.min(60, (pomodoroState.breakMinutes || 5) + 1); savePomodoroState(); render();" class="w-7 h-7 rounded-lg font-bold pomodoro-pill-btn">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFloatingPomodoroBar() {
+      const task = pomodoroState.taskId ? state.subtasks.find(t => t.id === pomodoroState.taskId) : null;
+      const isTaskDone = task ? isSubtaskDoneOnDay(task, state.selectedWeekDay) : false;
+      const shouldShow = Boolean(pomodoroState.taskId && task && !isTaskDone && !pomodoroState.screenOpen && (pomodoroState.isRunning || pomodoroState.completedNotice));
+      const isBreak = pomodoroState.mode === 'break';
+
+      return `
+        <div id="floatingPomodoroBar" style="display: ${shouldShow ? 'flex' : 'none'}; max-width: 464px; background-color: #12292B; border: 1.5px solid ${isBreak ? '#2E8B57' : '#0F766E'};" class="fixed bottom-[72px] left-1/2 -translate-x-1/2 w-[calc(100%-24px)] z-40 rounded-2xl px-3.5 py-2.5 text-white items-center justify-between gap-2 shadow-2xl no-print">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${isBreak ? '#2E8B57' : '#0F766E'};"></span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold truncate">${task ? task.title : 'بومودورو'}</div>
+              <div class="text-[10px]" style="color: #D5E8E4;">${isBreak ? 'وقت استراحة' : 'جلسة تركيز'}</div>
+            </div>
+          </div>
+          <div id="floatingPomoTime" dir="ltr" class="text-sm font-bold px-2 py-0.5 rounded-lg" style="background-color: rgba(255,255,255,0.1);">${formatMMSS(getPomodoroRemainingSeconds())}</div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="togglePomodoroPlayPause()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold" style="background-color: ${isBreak ? '#2E8B57' : '#0F766E'};">${pomodoroState.isRunning ? '⏸' : '▶'}</button>
+            <button type="button" onclick="pomodoroState.screenOpen = true; savePomodoroState(); render(); startPomodoroRafLoop();" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold" style="background-color: rgba(255,255,255,0.16);">فتح</button>
+            <button type="button" onclick="stopAndClearPomodoroSession(true); render();" class="px-2 py-1.5 rounded-xl text-[11px] font-bold" style="background-color: rgba(255,255,255,0.1);">✕</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setActiveTab(tabKey) {
+      state.activeTab = tabKey;
+      if (tabKey === 'reports') state.selectedReportDomainId = null;
+      saveState();
+      render();
+    }
+
+    function selectWeekDay(dayKey) { state.selectedWeekDay = dayKey; saveState(); render(); }
+
+    function stepPeriod(delta) {
+      const periods = getSevenDayPeriods();
+      const current = getActiveHomePeriod();
+      const idx = periods.findIndex(p => p.id === current.id);
+      state.selectedPeriodId = periods[(idx + Number(delta) + periods.length) % periods.length].id;
+      saveState(); render();
+    }
+
+    function resetToCurrentPeriod() { state.selectedPeriodId = null; saveState(); render(); }
+
+    const MORE_QUOTES = {"time": ["ابدأ بالأهم، وسيتسع يومك لما بعده.", "عشر دقائق مركّزة تسبق ساعة من التردد.", "رتّب ليلتك يبدأ صباحك خفيفاً."], "spiritual": ["سكينة القلب تبدأ بلحظة ذكر صادقة.", "القليل الدائم يبني في الروح ما لا يبنيه الكثير المنقطع.", "اجعل لنيتك موعداً كل صباح."], "health": ["جسدك رفيق الرحلة، فأحسن صحبته.", "كوب ماء وخطوات قليلة بداية تستحق.", "النوم الهادئ جزء من الإنجاز."], "educational": ["صفحة كل يوم تفتح باباً كل شهر.", "السؤال الجيد نصف الطريق إلى الفهم.", "علّم ما تعلمته ليرسخ فيك."], "career": ["الإتقان توقيعك الذي يبقى بعدك.", "مهمة منجزة خير من عشر مؤجلة.", "طوّر مهارة واحدة، ودع أثرها يتسع."], "personal": ["كن اليوم أفضل قليلاً مما كنت أمس.", "التزامك بوعدك لنفسك يبني ثقتك.", "امنح نفسك وقتاً لتنمو دون استعجال."], "psychological": ["خذ نفساً عميقاً، فليس كل شيء عاجلاً.", "اللطف مع نفسك قوة لا ضعف.", "اكتب ما يشغلك ليهدأ ذهنك."], "social": ["رسالة قصيرة قد تصنع يوم من تحب.", "الإصغاء هدية لا تكلّف إلا الانتباه.", "صلة الأحبة تزهر بالتعاهد."], "financial": ["اعرف أين يذهب مالك قبل أن يذهب.", "ادخار صغير منتظم يصنع طمأنينة كبيرة.", "فرّق بين ما تحتاج وما تشتهي."], "recreational": ["الراحة وقود العودة، لا إضاعة للطريق.", "جرّب متعة جديدة ولو بسيطة.", "اضحك من قلبك، ففي ذلك تجديد."]};
+    let quoteStep = 0;
+    let quoteShownAt = Date.now();
+
+    function currentQuote(domain) {
+      const list = [domain.quote, ...(MORE_QUOTES[domain.id] || [])];
+      return list[quoteStep % list.length];
+    }
+
+    // كل ١٣ ثانية: الجانب التالي، ومع كل دورة عبارة جديدة
+    setInterval(() => {
+      if (document.hidden || Date.now() - quoteShownAt < 13000) return;
+      const card = document.getElementById('quoteCard');
+      if (!card) return;
+      state.quoteDomainIndex = (state.quoteDomainIndex + 1) % DOMAINS.length;
+      if (state.quoteDomainIndex === 0) quoteStep++;
+      quoteShownAt = Date.now();
+      const d = DOMAINS[state.quoteDomainIndex];
+      card.style.setProperty('--c', d.color);
+      card.style.setProperty('--t', '0s');
+      card.querySelector('span').textContent = `${d.icon} إلهام ${d.name}`;
+      card.querySelector('.quote-text').textContent = `«${currentQuote(d)}»`;
+      card.querySelectorAll('.quote-text, .quote-bar i').forEach(el => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+    }, 500);
+
+    function nextQuoteDomain(random = false) {
+      quoteShownAt = Date.now();
+      state.quoteDomainIndex = random ? Math.floor(Math.random() * DOMAINS.length) : (state.quoteDomainIndex + 1) % DOMAINS.length;
+      saveState(); render();
+    }
+
+    function quickAddSuggestedTask(title, periodId, domainId = 'time') {
+      const per = getSevenDayPeriods().find(p => p.id === periodId) || getActiveHomePeriod();
+      state.subtasks.push({
+        id: 'st_' + Date.now(), domainId, title, priorityMatrix: 'عاجل ومهم',
+        stdHigh: 'إنجاز كامل وفي الوقت المحدد', stdMid: 'إنجاز أساسي', stdLow: 'الحد الأدنى',
+        customSkipReasons: ['تشتت الأولويات', 'الانشغال'], hasTime: true, time: per.defaultTime || '12:30',
+        duration: 20, repeatType: 'daily', days: ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'],
+        notifyBefore: true, notifyAtStart: true, records: {}
+      });
+      saveState(); showToast(`تمت إضافة «${title}» ✓`);
+    }
+
+    function openQuickAddModal(presetDomainId = null, presetPeriodId = null) {
+      const per = getSevenDayPeriods().find(p => p.id === presetPeriodId) || getActiveHomePeriod();
+      const domId = (presetDomainId && presetDomainId !== 'all') ? presetDomainId : 'time';
+      uiModal.editSubtaskId = null;
+      uiModal.quickDraft = {
+        domainId: domId, title: '', priorityMatrix: 'عاجل ومهم', stdHigh: '', stdMid: '', stdLow: '',
+        customSkipReasonsText: 'تشتت الأولويات، سوء تقدير الوقت، الانشغال', hasTime: true,
+        time: per.defaultTime || '12:30', duration: 20, repeatType: 'daily',
+        days: ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'], notifyBefore: true, notifyAtStart: true
+      };
+      uiModal.quickAddOpen = true; render();
+    }
+
+    function openEditSubtaskModal(taskId) {
+      const st = state.subtasks.find(t => t.id === taskId);
+      if (!st) return;
+      uiModal.editSubtaskId = st.id;
+      uiModal.quickDraft = {
+        domainId: st.domainId, title: st.title, priorityMatrix: st.priorityMatrix || 'عاجل ومهم',
+        stdHigh: st.stdHigh || '', stdMid: st.stdMid || '', stdLow: st.stdLow || '',
+        customSkipReasonsText: (st.customSkipReasons || ['تشتت الأولويات', 'الانشغال']).join('، '),
+        hasTime: st.hasTime !== false, time: st.time || '12:30', duration: st.duration || 20,
+        repeatType: st.repeatType || 'daily', days: Array.isArray(st.days) && st.days.length ? [...st.days] : ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'],
+        notifyBefore: st.notifyBefore !== false, notifyAtStart: st.notifyAtStart !== false
+      };
+      uiModal.quickAddOpen = true; render();
+    }
+
+    function closeQuickAddModal() { uiModal.quickAddOpen = false; uiModal.editSubtaskId = null; uiModal.quickDraft = null; uiModal.clockPickerOpen = false; render(); }
+    function updateDraftField(field, value) { if (uiModal.quickDraft) { uiModal.quickDraft[field] = value; render({ preserveModalScroll: true }); } }
+
+    function appendDraftSkipReason(reason) {
+      if (!uiModal.quickDraft) return;
+      const parts = (uiModal.quickDraft.customSkipReasonsText || '').trim().split(/[،,]/).map(s => s.trim()).filter(Boolean);
+      if (!parts.includes(reason)) {
+        parts.push(reason);
+        uiModal.quickDraft.customSkipReasonsText = parts.join('، ');
+        render({ preserveModalScroll: true });
+      }
+    }
+
+    function adjustDraftTimeMinutes(deltaMin) { if (uiModal.quickDraft) { uiModal.quickDraft.time = minutesToTimeStr(timeToMinutes(uiModal.quickDraft.time || '12:30') + Number(deltaMin)); render({ preserveModalScroll: true }); } }
+    function toggleDraftAmPm() { if (uiModal.quickDraft) { uiModal.quickDraft.time = minutesToTimeStr(timeToMinutes(uiModal.quickDraft.time || '12:30') + 720); render({ preserveModalScroll: true }); } }
+    function adjustDraftDuration(deltaMin) { if (uiModal.quickDraft) { uiModal.quickDraft.duration = Math.max(5, Math.min(240, (Number(uiModal.quickDraft.duration) || 20) + Number(deltaMin))); render({ preserveModalScroll: true }); } }
+
+    function openClockPicker() {
+      if (!uiModal.quickDraft) return;
+      const total = timeToMinutes(uiModal.quickDraft.time || '12:30');
+      const h24 = Math.floor(total / 60);
+      uiModal.clockPeriod = h24 >= 12 ? 'م' : 'ص';
+      let h12 = h24 % 12;
+      if (h12 === 0) h12 = 12;
+      uiModal.clockHour = h12;
+      uiModal.clockMinute = total % 60;
+      uiModal.clockPickerOpen = true;
+      render({ preserveModalScroll: true });
+    }
+
+    function closeClockPicker() { uiModal.clockPickerOpen = false; render({ preserveModalScroll: true }); }
+
+    function confirmClockPicker() {
+      if (!uiModal.quickDraft) return;
+      let h24 = Number(uiModal.clockHour) % 12;
+      if (uiModal.clockPeriod === 'م') h24 += 12;
+      uiModal.quickDraft.time = `${String(h24).padStart(2, '0')}:${String(Math.max(0, Math.min(59, Number(uiModal.clockMinute) || 0))).padStart(2, '0')}`;
+      uiModal.clockPickerOpen = false;
+      render({ preserveModalScroll: true });
+    }
+
+    function bindWheelColumns() {
+      const hoursList = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+      document.querySelectorAll('[data-wheel-col]').forEach(col => {
+        const type = col.getAttribute('data-wheel-col');
+        const itemH = Number(col.getAttribute('data-item-h')) || 36;
+        const maxIdx = Number(col.getAttribute('data-max-idx')) || 0;
+        let scrollTimeout = null;
+        col.addEventListener('scroll', () => {
+          if (scrollTimeout) clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(() => {
+            const idx = Math.max(0, Math.min(maxIdx, Math.round(col.scrollTop / itemH)));
+            if (type === 'period') uiModal.clockPeriod = idx === 1 ? 'م' : 'ص';
+            else if (type === 'hour') uiModal.clockHour = hoursList[idx] ?? 12;
+            else if (type === 'minute') uiModal.clockMinute = idx;
+            const readout = document.getElementById('wheelTimeReadout');
+            if (readout) readout.textContent = `${toArabicDigits(uiModal.clockHour)}:${toArabicDigits(String(uiModal.clockMinute).padStart(2, '0'))} ${uiModal.clockPeriod}`;
+          }, 90);
+        }, { passive: true });
+      });
+    }
+
+    function scrollWheelToValue(type, value, smooth = true) {
+      const col = document.querySelector(`[data-wheel-col="${type}"]`);
+      if (!col) return;
+      const itemH = Number(col.getAttribute('data-item-h')) || 36;
+      let idx = 0;
+      if (type === 'period') { idx = value === 'م' ? 1 : 0; uiModal.clockPeriod = value; }
+      else if (type === 'hour') { const hoursList = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; idx = Math.max(0, hoursList.indexOf(Number(value))); uiModal.clockHour = hoursList[idx]; }
+      else if (type === 'minute') { idx = Math.max(0, Math.min(59, Number(value))); uiModal.clockMinute = idx; }
+      col.scrollTo({ top: idx * itemH, behavior: smooth ? 'smooth' : 'auto' });
+      const readout = document.getElementById('wheelTimeReadout');
+      if (readout) readout.textContent = `${toArabicDigits(uiModal.clockHour)}:${toArabicDigits(String(uiModal.clockMinute).padStart(2, '0'))} ${uiModal.clockPeriod}`;
+    }
+
+    function saveQuickSubtask() {
+      const d = uiModal.quickDraft;
+      if (!d) return;
+      const title = (d.title || '').trim();
+      if (!title) { showToast('يرجى إدخال عنوان المهمة أولاً'); return; }
+      const reasonsArr = (d.customSkipReasonsText || '').split(/[،,]/).map(s => s.trim()).filter(Boolean);
+      const durationVal = Number(d.duration) || 20;
+
+      if (uiModal.editSubtaskId) {
+        const idx = state.subtasks.findIndex(t => t.id === uiModal.editSubtaskId);
+        if (idx !== -1) {
+          state.subtasks[idx] = {
+            ...state.subtasks[idx], domainId: d.domainId, title, priorityMatrix: d.priorityMatrix || 'عاجل ومهم',
+            stdHigh: d.stdHigh.trim(), stdMid: d.stdMid.trim(), stdLow: d.stdLow.trim(),
+            customSkipReasons: reasonsArr.length ? reasonsArr : ['تشتت الأولويات', 'الانشغال'],
+            hasTime: Boolean(d.hasTime), time: d.time || '15:10', duration: durationVal,
+            repeatType: d.repeatType || 'daily', days: d.repeatType === 'daily' ? ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'] : d.days,
+            notifyBefore: Boolean(d.notifyBefore), notifyAtStart: Boolean(d.notifyAtStart)
+          };
+          if (pomodoroState.taskId === uiModal.editSubtaskId) {
+            pomodoroState.focusMinutes = Math.max(5, durationVal);
+            if (pomodoroState.mode === 'focus' && !pomodoroState.isRunning && !pomodoroState.completedNotice) {
+              pomodoroState.remainingSeconds = pomodoroState.focusMinutes * 60;
+            }
+            savePomodoroState();
+          }
+        }
+        showToast('تم تحديث المهمة بنجاح ✓');
+      } else {
+        state.subtasks.push({
+          id: 'st_' + Date.now(), domainId: d.domainId, title, priorityMatrix: d.priorityMatrix || 'عاجل ومهم',
+          stdHigh: d.stdHigh.trim(), stdMid: d.stdMid.trim(), stdLow: d.stdLow.trim(),
+          customSkipReasons: reasonsArr.length ? reasonsArr : ['تشتت الأولويات', 'الانشغال'],
+          hasTime: Boolean(d.hasTime), time: d.time || '15:10', duration: durationVal,
+          repeatType: d.repeatType || 'daily', days: d.repeatType === 'daily' ? ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'] : d.days,
+          notifyBefore: Boolean(d.notifyBefore), notifyAtStart: Boolean(d.notifyAtStart), records: {}
+        });
+        showToast('تمت إضافة المهمة بنجاح ✓');
+      }
+      saveState(); closeQuickAddModal();
+    }
+
+    function deleteSubtask(taskId) {
+      state.subtasks = state.subtasks.filter(t => t.id !== taskId);
+      if (pomodoroState.taskId === taskId) stopAndClearPomodoroSession(true);
+      saveState(); showToast('تم حذف المهمة'); render();
+    }
+
+    function openCompleteTaskModal(taskId) { uiModal.completeModalTaskId = taskId; uiModal.completeSelectedLevel = 'high'; render(); }
+
+    function confirmCompleteTask() {
+      const taskId = uiModal.completeModalTaskId;
+      const st = state.subtasks.find(t => t.id === taskId);
+      if (!st) return;
+      playFeedbackTone('success');
+      if (!st.records) st.records = {};
+      st.records[dateKeyFor(state.selectedWeekDay)] = {
+        status: 'done', level: uiModal.completeSelectedLevel,
+        standardText: getTaskLevelStandard(st, uiModal.completeSelectedLevel), timestamp: Date.now()
+      };
+      if (pomodoroState.taskId === taskId) stopAndClearPomodoroSession(true);
+      uiModal.completeModalTaskId = null;
+      saveState(); showToast('أحسنت! تم تسجيل إنجاز المهمة ✓');
+    }
+
+    function openSkipTaskModal(taskId) {
+      const st = state.subtasks.find(t => t.id === taskId);
+      if (!st) return;
+      uiModal.skipModalTaskId = taskId;
+      uiModal.skipSelectedReason = (st.customSkipReasons && st.customSkipReasons[0]) || 'تشتت الأولويات';
+      uiModal.skipCustomText = '';
+      render();
+    }
+
+    function confirmSkipTask() {
+      const taskId = uiModal.skipModalTaskId;
+      const st = state.subtasks.find(t => t.id === taskId);
+      if (!st) return;
+      playFeedbackTone('skip');
+      if (!st.records) st.records = {};
+      st.records[dateKeyFor(state.selectedWeekDay)] = { status: 'not_done', reason: (uiModal.skipCustomText || '').trim() || uiModal.skipSelectedReason || 'سبب آخر', timestamp: Date.now() };
+      uiModal.skipModalTaskId = null;
+      saveState(); showToast('تم تسجيل السبب في التقرير');
+    }
+
+    function resetTaskRecordToday(taskId) {
+      const st = state.subtasks.find(t => t.id === taskId);
+      if (!st || !st.records) return;
+      delete st.records[dateKeyFor(state.selectedWeekDay)];
+      saveState(); render();
+    }
+
+    function openDomainDetailedReport(domainId) { state.selectedReportDomainId = domainId; saveState(); render(); }
+    function backToReportsHub() { state.selectedReportDomainId = null; saveState(); render(); }
+    function setReportPeriod(period) { state.reportPeriod = period; saveState(); render(); }
+
+    function buildSingleDomainPeriodsReportData(domainId, period) {
+      const dayKey = state.selectedWeekDay;
+      const periods = getSevenDayPeriods();
+      const domainTasks = state.subtasks.filter(t => t.domainId === domainId && isSubtaskScheduledOnDay(t, dayKey)).sort((a, b) => timeToMinutes(a.time || '23:59') - timeToMinutes(b.time || '23:59'));
+      const periodGroups = periods.map(per => {
+        const rows = domainTasks.filter(t => getPeriodForTime(t.time, periods).id === per.id).map(st => {
+          const rec = getTaskDayRecord(st, dayKey);
+          const isDone = isSubtaskDoneOnDay(st, dayKey);
+          if (isDone) {
+            const lvl = rec?.level || 'mid';
+            const lvlTitle = lvl === 'high' ? 'مرتفع' : (lvl === 'low' ? 'منخفض' : 'متوسط');
+            return { id: st.id, title: st.title, timeLabel: st.hasTime ? formatTime12Ar(st.time) : '', statusType: 'done', statusLabel: 'منجز ✓', levelBadgeText: `${lvlTitle} (${rec?.standardText || getTaskLevelStandard(st, lvl)})`, levelTone: lvl, skipReason: '-', recommendation: 'الاستمرار والمواظبة' };
+          }
+          return { id: st.id, title: st.title, timeLabel: st.hasTime ? formatTime12Ar(st.time) : '', statusType: 'not_done', statusLabel: 'غير منجز ✕', levelBadgeText: 'منخفض', levelTone: 'low', skipReason: rec?.reason || 'لم تُسجّل بعد', recommendation: 'تحسين إدارة الوقت والبدء مبكراً' };
+        });
+        return { period: per, rows };
+      });
+      const m = computeDomainPeriodMetrics(domainId, period);
+      const donePct = m.scheduled > 0 ? Math.round((m.done / m.scheduled) * 100) : 0;
+      return { activePeriodGroups: periodGroups.filter(g => g.rows.length > 0), metrics: m, donePct, notDonePct: m.scheduled > 0 ? Math.max(0, 100 - donePct) : 0 };
+    }
+
+    function renderSingleDomainStructuredReport(selDom, period, dayKey) {
+      const selectedDomainObj = DOMAINS.find(d => d.id === selDom) || DOMAINS[0];
+      const { activePeriodGroups, metrics: m, donePct, notDonePct } = buildSingleDomainPeriodsReportData(selDom, period);
+      const tzInfo = getDeviceTimezoneInfo();
+      const todayArDate = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+      const periodsBlocksHtml = activePeriodGroups.length > 0 ? activePeriodGroups.map(group => `
+        <div style="margin-top: 10px; border: 2.5px solid #111111; border-radius: 10px; overflow: hidden; background-color: #FFFFFF;">
+          <div style="background-color: #EFE5D8; padding: 6px 10px; text-align: center; font-weight: 700; font-size: 11.5px; color: #12292B; border-bottom: 2.5px solid #111111;">${group.period.icon} ${group.period.name}</div>
+          <table style="width: 100%; border-collapse: collapse; font-size: 10px; table-layout: fixed;">
+            <tbody>
+              ${group.rows.map(r => `
+                <tr style="border-bottom: 2px solid #111111; background-color: #FFFFFF;">
+                  <td style="padding: 8px 6px; font-weight: 700; color: #1A0F05; border-left: 1.5px solid #111111;">${r.title}</td>
+                  <td style="padding: 8px 4px; text-align: center; border-left: 1.5px solid #111111;">${r.statusLabel}</td>
+                  <td style="padding: 8px 4px; text-align: center; border-left: 1.5px solid #111111;">${r.levelBadgeText}</td>
+                  <td style="padding: 8px 5px; text-align: center; border-left: 1.5px solid #111111;">${r.skipReason}</td>
+                  <td style="padding: 8px 6px; text-align: right;">${r.recommendation}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('') : `<div class="card-warm p-4 text-center text-xs">لا توجد مهام مجدولة في ${selectedDomainObj.name} حالياً</div>`;
+
+      return `
+        <div class="space-y-3 animate-fade-up">
+          <div class="flex items-center justify-between gap-2 no-print">
+            <button type="button" onclick="backToReportsHub()" class="px-3 py-1.5 rounded-xl text-xs font-bold" style="background-color: var(--bg-card);">→ لوحة التوازن</button>
+            <button type="button" onclick="exportOrPrintReport()" class="px-3 py-2 btn-primary text-xs font-bold">📄 عرض وتصدير</button>
+          </div>
+          ${renderPeriodSwitch()}
+          <div class="rounded-2xl p-4 text-center" style="background-color: #1F4A47; border: 2.5px solid #111111; color: #FFF;">
+            <div class="font-brand text-3xl">إيقاعي</div>
+            <h2 class="text-sm font-bold mt-1" style="color: #F5C982;">${selectedDomainObj.icon} ${selectedDomainObj.name}</h2>
+            <p class="text-[10px] mt-1">${todayArDate} • ${tzInfo.timeStr}</p>
+          </div>
+          <div class="rounded-2xl p-3.5" style="background-color: #F8F3EA; border: 2.5px solid #111111;">
+            <div class="text-xs font-bold mb-1.5">معدل الإنجاز: ${toArabicDigits(m.rate)}%</div>
+            <div class="w-full h-3 rounded-full overflow-hidden" style="background-color: #E7DDD0;"><div class="h-full" style="width:${m.rate}%; background-color:#0F766E;"></div></div>
+          </div>
+          ${periodsBlocksHtml}
+          <div class="rounded-2xl p-3.5 text-xs space-y-1" style="background-color: #F8F3EA; border: 2.5px solid #111111;">
+            <div>المجدولة: <strong>${toArabicDigits(m.scheduled)}</strong> | المنجزة: <strong>${toArabicDigits(m.done)} (${toArabicDigits(donePct)}%)</strong> | غير المنجزة: <strong>${toArabicDigits(m.notDone)} (${toArabicDigits(notDonePct)}%)</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function exportOrPrintReport() {
+      const staging = document.getElementById('pdfExportStaging');
+      const selDom = state.selectedReportDomainId || 'all';
+      const period = state.reportPeriod || 'daily';
+      const dayKey = state.selectedWeekDay;
+      const isAll = selDom === 'all';
+      const m = computeDomainPeriodMetrics(selDom, period);
+      const selectedDomainObj = isAll
+        ? { id: 'all', name: 'التقرير الشامل (جميع الجوانب)', icon: '📊' }
+        : (DOMAINS.find(d => d.id === selDom) || DOMAINS[0]);
+      const tzInfo = getDeviceTimezoneInfo();
+      const todayArDate = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+      const selectedDayFull = WEEK_DAYS.find(w => w.key === dayKey)?.full || '';
+      const periodLabelAr = period === 'daily'
+        ? `التقرير اليومي (${selectedDayFull})`
+        : period === 'weekly'
+          ? 'التقرير الأسبوعي (٧ أيام)'
+          : 'التقرير الشهري (٣٠ يوماً)';
+      const fileName = `تقرير-إيقاعي-${selectedDomainObj.name.replace(/\s+/g, '-')}-${getDateKeyOffset(0)}.pdf`;
+
+
+      if (staging) {
+        try {
+          staging.style.display = 'block';
+          staging.style.position = 'fixed';
+          staging.style.top = '0';
+          staging.style.left = '-9999px';
+          staging.style.width = '794px';
+          staging.style.backgroundColor = '#EDF2F1';
+
+          let detailsHtml = '';
+
+          if (!isAll) {
+            const { activePeriodGroups, donePct, notDonePct } = buildSingleDomainPeriodsReportData(selDom, period);
+            const periodsBlocksHtml = activePeriodGroups.length > 0
+              ? activePeriodGroups.map(group => `
+                  <div style="margin-top: 12px; border: 2px solid #111111; border-radius: 10px; overflow: hidden; background-color: #FFFFFF; break-inside: avoid;">
+                    <div style="background-color: #EFE5D8; padding: 8px 12px; text-align: center; font-weight: 700; font-size: 13px; color: #12292B; border-bottom: 2px solid #111111;">
+                      ${group.period.icon} ${group.period.name}
+                    </div>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed;">
+                      <colgroup>
+                        <col style="width: 24%;">
+                        <col style="width: 17%;">
+                        <col style="width: 21%;">
+                        <col style="width: 17%;">
+                        <col style="width: 21%;">
+                      </colgroup>
+                      <tbody>
+                        ${group.rows.map(r => {
+                          const statusStyle = r.statusType === 'done'
+                            ? 'background:#E3EFE2; color:#246A35; border:1px solid #246A35;'
+                            : 'background:#F7DFDA; color:#9E2A1C; border:1px solid #9E2A1C;';
+                          return `
+                            <tr style="border-bottom: 1.5px solid #111111; background-color: #FFFFFF;">
+                              <td style="padding: 8px 6px; font-weight: 700; color: #1A0F05; border-left: 1.5px solid #111111;">
+                                <div>${r.title}</div>
+                                ${r.timeLabel ? `<div style="font-size: 10px; color: #546E6C;">${r.timeLabel}</div>` : ''}
+                              </td>
+                              <td style="padding: 8px 4px; text-align: center; border-left: 1.5px solid #111111;">
+                                <span style="display:inline-block; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:700; ${statusStyle}">${r.statusLabel}</span>
+                              </td>
+                              <td style="padding: 8px 4px; text-align: center; border-left: 1.5px solid #111111; font-weight: 600;">${r.levelBadgeText}</td>
+                              <td style="padding: 8px 4px; text-align: center; border-left: 1.5px solid #111111;">${r.skipReason}</td>
+                              <td style="padding: 8px 6px; text-align: right;">${r.recommendation}</td>
+                            </tr>
+                          `;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                `).join('')
+              : `<div style="margin-top: 12px; border: 2px solid #111111; border-radius: 10px; padding: 18px; text-align: center; font-weight: 700; background: #FFFFFF;">لا توجد مهام مجدولة في ${selectedDomainObj.name} حالياً.</div>`;
+
+            detailsHtml = `
+              <div style="background: #F8F3EA; border: 2px solid #111111; border-radius: 14px; padding: 14px; margin-bottom: 14px;">
+                <div style="font-size: 14px; font-weight: 700; color: #1A0F05; margin-bottom: 8px;">تقرير المهام حسب الفترات</div>
+                <div style="border: 2px solid #111111; border-radius: 10px; overflow: hidden;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed;">
+                    <colgroup>
+                      <col style="width: 24%;">
+                      <col style="width: 17%;">
+                      <col style="width: 21%;">
+                      <col style="width: 17%;">
+                      <col style="width: 21%;">
+                    </colgroup>
+                    <thead>
+                      <tr style="background: #1F4A47; color: #FFFFFF;">
+                        <th style="padding: 8px 6px; text-align: right; border-left: 1.5px solid #111111;">المهمة</th>
+                        <th style="padding: 8px 4px; text-align: center; border-left: 1.5px solid #111111;">الحالة</th>
+                        <th style="padding: 8px 4px; text-align: center; border-left: 1.5px solid #111111;">مستوى الإنجاز</th>
+                        <th style="padding: 8px 4px; text-align: center; border-left: 1.5px solid #111111;">سبب عدم الإنجاز</th>
+                        <th style="padding: 8px 6px; text-align: right;">التوصية</th>
+                      </tr>
+                    </thead>
+                  </table>
+                </div>
+                ${periodsBlocksHtml}
+              </div>
+
+              <div style="background: #F8F3EA; border: 2px solid #111111; border-radius: 14px; padding: 14px;">
+                <div style="font-size: 14px; font-weight: 700; color: #1A0F05; margin-bottom: 8px;">خلاصة التقرير والإحصائيات</div>
+                <div style="background: #FFFFFF; border: 1.5px solid #111111; border-radius: 10px; padding: 12px; font-size: 12.5px; line-height: 1.9;">
+                  <div>عدد المهام المجدولة: <strong>${toArabicDigits(m.scheduled)} مهمة</strong></div>
+                  <div>عدد المهام المنجزة: <strong style="color: #246A35;">${toArabicDigits(m.done)} مهام (${toArabicDigits(donePct)}%)</strong></div>
+                  <div>عدد المهام غير المنجزة: <strong style="color: #9E2A1C;">${toArabicDigits(m.notDone)} مهمة (${toArabicDigits(notDonePct)}%)</strong></div>
+                </div>
+              </div>
+            `;
+          } else {
+            const domainsSummaryRows = DOMAINS.map(d => {
+              const dm = computeDomainPeriodMetrics(d.id, period);
+              return `
+                <tr style="border-bottom: 1.5px solid #DCE5E3; background: #FFFFFF;">
+                  <td style="padding: 9px 10px; font-weight: 700; color: #12292B;">${d.icon} ${d.name}</td>
+                  <td style="padding: 9px 8px; text-align: center; font-weight: 700;">${toArabicDigits(dm.scheduled)}</td>
+                  <td style="padding: 9px 8px; text-align: center; font-weight: 700; color: #246A35;">${toArabicDigits(dm.done)}</td>
+                  <td style="padding: 9px 8px; text-align: center; font-weight: 700; color: #9E2A1C;">${toArabicDigits(dm.notDone)}</td>
+                  <td style="padding: 9px 8px; text-align: center; font-weight: 700; color: #0F766E;">${toArabicDigits(dm.rate)}%</td>
+                </tr>
+              `;
+            }).join('');
+
+            detailsHtml = `
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;">
+                <div style="background: #FFFFFF; border: 1.5px solid #DCE5E3; border-radius: 12px; padding: 10px; text-align: center;">
+                  <div style="font-size: 11px; color: #546E6C;">نسبة الإنجاز العامة</div>
+                  <div style="font-size: 19px; font-weight: 700; color: #0F766E;">${toArabicDigits(m.rate)}%</div>
+                </div>
+                <div style="background: #FFFFFF; border: 1.5px solid #DCE5E3; border-radius: 12px; padding: 10px; text-align: center;">
+                  <div style="font-size: 11px; color: #546E6C;">إجمالي المجدولة</div>
+                  <div style="font-size: 19px; font-weight: 700; color: #12292B;">${toArabicDigits(m.scheduled)}</div>
+                </div>
+                <div style="background: #E3EFE2; border: 1.5px solid #B7D4B4; border-radius: 12px; padding: 10px; text-align: center;">
+                  <div style="font-size: 11px; color: #246A35;">المنجزة</div>
+                  <div style="font-size: 19px; font-weight: 700; color: #246A35;">${toArabicDigits(m.done)}</div>
+                </div>
+                <div style="background: #F7DFDA; border: 1.5px solid #E5B5AC; border-radius: 12px; padding: 10px; text-align: center;">
+                  <div style="font-size: 11px; color: #9E2A1C;">غير المنجزة</div>
+                  <div style="font-size: 19px; font-weight: 700; color: #9E2A1C;">${toArabicDigits(m.notDone)}</div>
+                </div>
+              </div>
+
+              <div style="background: #FFFFFF; border: 1.5px solid #DCE5E3; border-radius: 14px; padding: 14px; margin-bottom: 14px;">
+                <div style="font-size: 14px; font-weight: 700; color: #1F4A47; margin-bottom: 10px;">ملخص أداء الجوانب</div>
+                <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                  <thead>
+                    <tr style="background: #1F4A47; color: #FFFFFF;">
+                      <th style="padding: 9px 10px; text-align: right;">الجانب</th>
+                      <th style="padding: 9px 8px; text-align: center;">المجدولة</th>
+                      <th style="padding: 9px 8px; text-align: center;">المنجزة</th>
+                      <th style="padding: 9px 8px; text-align: center;">غير المنجزة</th>
+                      <th style="padding: 9px 8px; text-align: center;">نسبة الإنجاز</th>
+                    </tr>
+                  </thead>
+                  <tbody>${domainsSummaryRows}</tbody>
+                </table>
+              </div>
+            `;
+          }
+
+          staging.innerHTML = `
+            <div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', sans-serif; padding: 26px; background: #EDF2F1; color: #1A0F05; width: 794px; box-sizing: border-box;">
+              <div style="text-align: center; background: #1F4A47; padding: 18px; border-radius: 16px; margin-bottom: 14px; border: 2.5px solid #111111;">
+                <div style="font-family: 'Lalezar', 'Amiri', serif; font-size: 36px; line-height: 1.1; color: #FFFFFF;">إيقاعي</div>
+                <div style="font-size: 16px; font-weight: 700; color: #F5C982; margin-top: 6px;">${selectedDomainObj.icon} ${selectedDomainObj.name} — ${periodLabelAr}</div>
+                <div style="font-size: 11px; color: #EFE4D4; margin-top: 4px;">${state.userName ? `إعداد: ${state.userName} • ` : ''}التاريخ: ${todayArDate} • الوقت: ${tzInfo.timeStr}</div>
+              </div>
+
+              <div style="background: #F8F3EA; border: 2px solid #111111; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;">
+                <div style="font-size: 13.5px; font-weight: 700; color: #12292B; margin-bottom: 6px;">معدل الإنجاز: <strong style="color: #0F766E;">${toArabicDigits(m.rate)}%</strong></div>
+                <div style="width: 100%; height: 12px; background: #E7DDD0; border-radius: 999px; overflow: hidden; border: 1.5px solid #111111;">
+                  <div style="width: ${Math.max(m.rate, 2)}%; height: 100%; background: #0F766E;"></div>
+                </div>
+              </div>
+
+              ${detailsHtml}
+
+              <div style="background: #FFFFFF; border: 1.5px solid #DCE5E3; border-radius: 12px; padding: 12px 14px; margin-top: 14px;">
+                <div style="font-size: 13px; font-weight: 700; color: #1F4A47; margin-bottom: 4px;">💡 التوصية الذكية</div>
+                <div style="font-size: 12px; line-height: 1.7; color: #12292B;">${m.smartRec}</div>
+              </div>
+            </div>
+          `;
+
+          showReportPreview(staging.innerHTML, fileName);
+        } catch (e) {
+          console.error('Report error:', e);
+          showToast('تعذّر إنشاء التقرير: ' + e.message);
+        } finally {
+          staging.style.display = 'none';
+          staging.innerHTML = '';
+        }
+      }
+    }
+
+    let reportDoc = null;
+
+    function showReportPreview(html, fileName) {
+      closeReportPreview();
+      reportDoc = { html, fileName, blob: null };
+      const box = document.createElement('div');
+      box.id = 'reportPreview';
+      const zoom = Math.min(1, window.innerWidth / 794);
+      box.innerHTML = `<div class="rp-bar no-print" dir="rtl">
+          <button onclick="savePdf(false)">تنزيل PDF</button>
+          <button onclick="savePdf(true)">مشاركة</button>
+          <button onclick="window.print()">طباعة</button>
+          <button onclick="closeReportPreview()">إغلاق</button>
+          <p id="rpMsg" role="status"></p>
+        </div><div class="rp-page" style="zoom:${zoom}">${html}</div>`;
+      document.body.appendChild(box);
+      document.body.classList.add('has-report');
+    }
+
+    function closeReportPreview() {
+      document.getElementById('reportPreview')?.remove();
+      document.body.classList.remove('has-report');
+    }
+
+    function downloadBlob(blob, name) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }
+
+    async function savePdf(share) {
+      const msg = document.getElementById('rpMsg');
+      const doc = reportDoc;
+      if (typeof html2pdf === 'undefined') {
+        downloadBlob(new Blob(['<meta charset="utf-8">' + doc.html], { type: 'text/html' }), doc.fileName.replace('.pdf', '.html'));
+        msg.textContent = 'أداة PDF لم تُحمَّل (تحقق من الإنترنت)، فحاولتُ تنزيل التقرير بصيغة HTML.';
+        return;
+      }
+      const root = document.documentElement;
+      try {
+        if (!doc.blob) {
+          msg.textContent = 'جاري تجهيز الملف...';
+          root.dir = 'ltr'; // يمنع الصفحات الفارغة أو المقصوصة مع الاتجاه العربي
+          doc.blob = await html2pdf().set({
+            margin: 0,
+            image: { type: 'jpeg', quality: 0.95 },
+            html2canvas: { scale: 1.6, useCORS: true, scrollX: 0, scrollY: 0 },
+            jsPDF: { unit: 'px', format: [794, 1123], hotfixes: ['px_scaling'] }
+          }).from(doc.html).outputPdf('blob');
+        }
+        if (share) {
+          const file = new File([doc.blob], doc.fileName, { type: 'application/pdf' });
+          if (!navigator.canShare?.({ files: [file] })) { msg.textContent = 'المشاركة غير مدعومة هنا، استخدم «تنزيل PDF».'; return; }
+          await navigator.share({ files: [file] });
+          msg.textContent = '';
+        } else {
+          downloadBlob(doc.blob, doc.fileName);
+          msg.textContent = 'إن لم يظهر الملف، افتح التطبيق في Chrome أو Safari.';
+        }
+      } catch (e) {
+        msg.textContent = doc.blob ? 'الملف جاهز، اضغط الزر مرة أخرى.' : 'تعذّر إنشاء PDF: ' + e.message;
+      } finally {
+        root.dir = 'rtl';
+      }
+    }
+
+    function sendAssistantMessage(customText = null) {
+      const inputEl = document.getElementById('assistantInput');
+      const text = (customText !== null ? customText : (inputEl ? inputEl.value : '')).trim();
+      if (!text) return;
+      state.assistantMessages.push({ role: 'user', text });
+      const overall = computeDomainPeriodMetrics('all', 'daily');
+      const activePeriod = getActiveHomePeriod();
+      let reply = `فهمت طلبك حول «${text}». أنت الآن في «${activePeriod.name}» ومعدل إنجازك اليوم ${toArabicDigits(overall.rate)}%. ${overall.smartRec}`;
+      state.assistantMessages.push({ role: 'assistant', text: reply });
+      saveState(); render();
+    }
+
+    const PRIORITY_STYLES = {
+      'عاجل ومهم': { color: '#C0392B', tint: '#FDECEA' },
+      'مهم وغير عاجل': { color: '#1D5FA8', tint: '#E9F2FC' },
+      'عاجل وغير مهم': { color: '#A85B00', tint: '#FFF2E0' },
+      'غير مهم وغير عاجل': { color: '#5F6B73', tint: '#EFF1F3' }
+    };
+
+    const PERIOD_SKIES = {
+      sahar:   { top: '#0B1030', low: '#3A2F6B', x: 62,  y: 34, moon: true, stars: true },
+      fajr:    { top: '#2E3F73', low: '#E79A86', x: 270, y: 96, stars: true },
+      duha:    { top: '#3E93C9', low: '#F6D58E', x: 252, y: 52 },
+      dhuhr:   { top: '#1677C2', low: '#9BD8EE', x: 160, y: 24 },
+      asr:     { top: '#5B86A8', low: '#E9A84C', x: 72,  y: 52 },
+      maghrib: { top: '#43275C', low: '#F0713F', x: 52,  y: 96 },
+      isha:    { top: '#050D1F', low: '#1D3F66', x: 258, y: 32, moon: true, stars: true }
+    };
+
+    let lastSkyId = null;
+
+    function buildPeriodSky(id) {
+      const k = PERIOD_SKIES[id] || PERIOD_SKIES.dhuhr;
+      const night = id === 'sahar' || id === 'isha';
+      const land = { sahar: ['#2B2858', '#0C0B22'], fajr: ['#6D5277', '#22203C'], duha: ['#7E9A6A', '#294A3A'], dhuhr: ['#C9A66B', '#7A5A35'], asr: ['#A9683B', '#4E2F22'], maghrib: ['#6E2F4A', '#1E0E24'], isha: ['#16304F', '#050B18'] }[id] || ['#7E9A6A', '#294A3A'];
+      const u = `sk-${id}`;
+      const stars = k.stars ? Array.from({ length: night ? 34 : 14 }, (_, i) => `<circle class="sky-star" style="animation-delay:calc(var(--t) - ${i * 0.6}s)" cx="${(i * 73) % 320}" cy="${(i * 29) % 80 + 4}" r="${i % 5 ? 0.8 : 1.5}" fill="#fff"/>`).join('') : '';
+      const body = k.moon
+        ? `<circle cx="${k.x}" cy="${k.y}" r="42" fill="url(#${u}-glow)"/><circle cx="${k.x}" cy="${k.y}" r="15" fill="#F6F0D6"/><g fill="#D9D0AE"><circle cx="${k.x - 5}" cy="${k.y - 3}" r="3.5"/><circle cx="${k.x + 4}" cy="${k.y + 5}" r="2.5"/><circle cx="${k.x + 5}" cy="${k.y - 6}" r="1.8"/></g>`
+        : `<circle class="sky-pulse" style="transform-origin:${k.x}px ${k.y}px" cx="${k.x}" cy="${k.y}" r="58" fill="url(#${u}-glow)"/><circle cx="${k.x}" cy="${k.y}" r="15" fill="#FFF1B8"/>`;
+      const clouds = [[20, 34, 46, 46], [170, 58, 62, 64], [250, 22, 36, 38]].map(([x, y, r, sec]) => `<g class="sky-cloud" style="animation-duration:${sec}s;opacity:${night ? 0.18 : 0.75}"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r / 4}" fill="url(#${u}-cloud)"/><ellipse cx="${x + r / 3}" cy="${y - r / 9}" rx="${r / 2}" ry="${r / 4}" fill="url(#${u}-cloud)"/></g>`).join('');
+      const birds = night ? '' : `<g class="sky-birds" fill="none" stroke="#1B1B2A" stroke-width="1.3" stroke-linecap="round">${[[0, 40], [16, 32], [30, 46]].map(([x, y], i) => `<path class="sky-wing" style="transform-origin:${x + 6}px ${y}px;animation-delay:${i * 0.2}s" d="M${x} ${y}q3 -4 6 0q3 -4 6 0"/>`).join('')}</g>`;
+      const palm = (x, y, z, d) => `<g transform="translate(${x} ${y}) scale(${z})" fill="${land[1]}"><path d="M-2 40Q0 16 3 0l3 1Q3 18 4 40Z"/><g class="sky-palm" style="animation-delay:calc(var(--t) - ${d}s)"><path d="M4 0q-16-10-27 4q14-7 27-1M4 0q-10-18-25-14q16 1 25 16M4 0q4-18 21-18q-15 5-19 20M4 0q17-9 27 6q-14-9-27-3M4 0q14 1 17 18q-7-13-18-15"/></g></g>`;
+      return `<svg aria-hidden="true" viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${k.top}"/><stop offset=".85" stop-color="${k.low}"/></linearGradient>
+          <radialGradient id="${u}-glow"><stop offset="0" stop-color="${k.moon ? '#CFE0FF' : '#FFE39A'}" stop-opacity=".85"/><stop offset="1" stop-color="${k.moon ? '#CFE0FF' : '#FFB45A'}" stop-opacity="0"/></radialGradient>
+          <radialGradient id="${u}-cloud"><stop offset=".3" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="320" height="170" fill="url(#${u})"/>
+        ${k.stars ? `<g class="sky-drift">${stars}<g transform="translate(320 0)">${stars}</g></g><path class="sky-shoot" d="M250 18l30-13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>` : ''}
+        <g class="sky-body">${body}</g>${clouds}${birds}
+        <path d="M0 132L46 104L84 126L140 96L196 128L252 108L320 130V170H0Z" fill="${land[0]}" opacity=".75"/>
+        <path d="M0 148Q60 128 130 148T260 144T320 140V170H0Z" fill="${land[1]}"/>
+        ${palm(36, 112, 1, 0)}${palm(62, 126, 0.65, 2)}${palm(292, 116, 0.85, 1)}
+        ${buildWeatherLayer()}
+      </svg>`;
+    }
+
+    // يترك أسفل الصفحة مساحة بقدر ما يغطيه الشريط السفلي وشريط المؤقت
+    function fitBottomSpace() {
+      const app = document.getElementById('app');
+      const covers = [document.querySelector('.app-shell > nav'), document.getElementById('floatingPomodoroBar')]
+        .map(el => el?.getBoundingClientRect?.())
+        .filter(r => r && r.height)
+        .map(r => window.innerHeight - r.top);
+      if (app && covers.length) app.style.paddingBottom = `${Math.ceil(Math.max(...covers)) + 110}px`;
+    }
+
+    function pickPeriod(id) {
+      const periods = getSevenDayPeriods();
+      const diff = periods.findIndex(p => p.id === id) - periods.findIndex(p => p.id === getActiveHomePeriod().id);
+      if (diff) stepPeriod(diff);
+    }
+
+    function buildWeatherLayer() {
+      const w = window.claude ? 'clear' : (state.weather || 'clear');
+      const many = (n, draw) => Array.from({ length: n }, (_, i) => draw(i, (i * 47) % 320, (i * 31) % 120)).join('');
+      if (w === 'clear') return '';
+      const cover = `<rect width="320" height="130" fill="${w === 'dust' ? '#B5813F' : '#4A5563'}" opacity=".35"/>`;
+      if (w === 'dust') return cover + many(26, (i, x, y) => `<circle class="sky-dust" style="animation-delay:calc(var(--t) - ${i * 0.37}s)" cx="${x}" cy="${y}" r="${1 + i % 3}" fill="#F3D9A4" opacity=".7"/>`);
+      const clouds = many(4, i => `<g class="sky-cloud" style="animation-duration:${30 + i * 9}s"><path transform="translate(${i * 82 - 10} ${8 + (i % 2) * 20}) scale(1.5)" d="M0 14a10 10 0 0 1 14-9a14 14 0 0 1 25 3a9 9 0 0 1 3 17H8a8 8 0 0 1-8-11z" fill="#CBD5E1" opacity=".55"/></g>`);
+      const rain = w === 'rain' ? many(34, (i, x, y) => `<path class="sky-rain" style="animation-delay:calc(var(--t) - ${(i % 11) * 0.11}s)" d="M${x} ${y}l-3 10" stroke="#DCEEFF" stroke-width="1.2" opacity=".75"/>`) : '';
+      return cover + clouds + rain;
+    }
+
+    async function updateWeatherAuto() {
+      try {
+        const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { timeout: 10000 }));
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.coords.latitude.toFixed(1)}&longitude=${pos.coords.longitude.toFixed(1)}&current=weather_code`);
+        const code = (await res.json()).current.weather_code;
+        const next = code >= 51 ? 'rain' : code >= 2 ? 'cloud' : 'clear';
+        state.weatherCheckedAt = Date.now();
+        if (next !== state.weather) { state.weather = next; render(); }
+        saveState();
+      } catch (e) {
+        state.weatherCheckedAt = Date.now();
+      }
+    }
+
+    function setWeather(w) {
+      state.weatherAuto = w === 'auto';
+      if (w !== 'auto') state.weather = w;
+      saveState();
+      render();
+      if (w === 'auto') updateWeatherAuto();
+    }
+
+    function setupPeriodTrack() {
+      const track = document.querySelector('.period-track');
+      if (!track || track.dataset.ready) return;
+      track.dataset.ready = '1';
+      const centerOn = (id, behavior) => {
+        const card = track.querySelector(`[data-id="${id}"]`);
+        if (!card) return;
+        const c = card.getBoundingClientRect(), t = track.getBoundingClientRect();
+        track.scrollBy({ left: c.left + c.width / 2 - (t.left + t.width / 2), behavior });
+      };
+      centerOn(track.dataset.from, 'instant');
+      centerOn(track.dataset.active, 'smooth');
+      lastSkyId = track.dataset.active;
+      let touched = false, timer;
+      ['pointerdown', 'touchstart', 'wheel'].forEach(e => track.addEventListener(e, () => { touched = true; }, { passive: true }));
+      track.addEventListener('scroll', () => {
+        if (!touched) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const t = track.getBoundingClientRect();
+          const mid = t.left + t.width / 2;
+          const dist = el => { const r = el.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid); };
+          const nearest = [...track.children].sort((x, y) => dist(x) - dist(y))[0];
+          pickPeriod(nearest.dataset.id);
+        }, 180);
+      }, { passive: true });
+    }
+
+    function renderHomeTab() {
+      const dayKey = state.selectedWeekDay;
+      const activePeriod = getActiveHomePeriod();
+      const realPeriod = getCurrentRealPeriod();
+      const isViewingRealPeriod = activePeriod.id === realPeriod.id;
+      const tzInfo = getDeviceTimezoneInfo();
+      const allTodayScheduled = state.subtasks.filter(st => isSubtaskScheduledOnDay(st, dayKey));
+      const remainingTodayCount = allTodayScheduled.filter(st => !isSubtaskDoneOnDay(st, dayKey)).length;
+      const periods = getSevenDayPeriods();
+      const periodTasks = allTodayScheduled.filter(st => getPeriodForTime(st.time, periods).id === activePeriod.id).sort((a, b) => timeToMinutes(a.time || '23:59') - timeToMinutes(b.time || '23:59'));
+      const periodDoneCount = periodTasks.filter(st => isSubtaskDoneOnDay(st, dayKey)).length;
+      const periodProgressPct = periodTasks.length > 0 ? Math.round((periodDoneCount / periodTasks.length) * 100) : 0;
+      const quoteDomain = DOMAINS[state.quoteDomainIndex % DOMAINS.length] || DOMAINS[0];
+
+      const tasksListHtml = periodTasks.length > 0 ? periodTasks.map(st => {
+        const dom = DOMAINS.find(d => d.id === st.domainId) || DOMAINS[0];
+        const rec = getTaskDayRecord(st, dayKey);
+        const isDone = rec && rec.status === 'done';
+        const isSkipped = rec && rec.status === 'not_done';
+        const pri = PRIORITY_STYLES[st.priorityMatrix] || PRIORITY_STYLES['عاجل ومهم'];
+        return `
+          <div class="p-3 rounded-2xl transition flex items-start justify-between gap-2" style="background-color: ${pri.tint}; border: 1.5px solid ${isDone ? '#9EC39B' : isSkipped ? '#DDA198' : pri.color + '55'}; border-right: 7px solid ${pri.color};">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <button type="button" onclick="${isDone || isSkipped ? `resetTaskRecordToday('${st.id}')` : `openCompleteTaskModal('${st.id}')`}" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs" style="background-color: ${isDone ? '#246A35' : isSkipped ? '#9E2A1C' : 'var(--bg-subtle)'}; color: ${isDone || isSkipped ? '#FFF' : '#1F4A47'};">
+                ${isDone ? '✓' : isSkipped ? '✕' : ''}
+              </button>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold ${isDone ? 'line-through opacity-65' : ''}">${st.title}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold" style="background-color: var(--bg-subtle); color: var(--text-secondary);">${dom.icon} ${dom.name.replace('الجانب ', '')}</span>
+                </div>
+                <div class="flex items-center gap-2 mt-1 text-[10.5px] flex-wrap" style="color: var(--text-muted);">
+                  ${st.hasTime ? `<span>🕒 ${formatTime12Ar(st.time)}</span>` : ''}
+                  <span>⏱ ${toArabicDigits(st.duration || 20)} د</span>
+                  ${st.priorityMatrix ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background-color: ${pri.color}; color: #fff;">${st.priorityMatrix}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <button type="button" onclick="openTaskPomodoro('${st.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold" style="background-color: rgba(15,118,110,0.14); color: #0F766E; border: 1px solid rgba(15,118,110,0.35);">🍅 بومودورو</button>
+              <div class="flex items-center gap-1">
+                ${!isDone && !isSkipped ? `
+                  <button type="button" onclick="openCompleteTaskModal('${st.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold" style="background-color: var(--success-bg); color: var(--success-text);">إنجاز</button>
+                  <button type="button" onclick="openSkipTaskModal('${st.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold" style="background-color: var(--danger-bg); color: var(--danger-text);">تعذّر</button>
+                ` : `
+                  <button type="button" onclick="resetTaskRecordToday('${st.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold" style="background-color: var(--bg-subtle); color: var(--text-muted);">تراجع</button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="p-4 rounded-2xl text-center text-xs" style="background-color: var(--bg-subtle);">لا توجد مهام مجدولة في ${activePeriod.name} حالياً</div>`;
+
+      return `
+        <div class="space-y-3.5 animate-fade-up">
+          <div class="card-warm p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold">${tzInfo.isMorning ? 'صباح الخير' : 'مساء الخير'}${state.userName ? ` يا ${state.userName}` : ''}، أمامك اليوم ${formatArabicTaskCount(remainingTodayCount)}</p>
+              <p class="text-[10.5px] mt-0.5" style="color: var(--text-muted);">${tzInfo.timeStr} • ${realPeriod.icon} ${realPeriod.name}</p>
+            </div>
+            <button type="button" onclick="setActiveTab('lists')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold" style="background-color: var(--bg-subtle); color: var(--accent-primary);">قوائمي</button>
+          </div>
+          <div class="card-warm p-4 space-y-3">
+            <div class="rhythm">${periods.map((p, i) => { const k = PERIOD_SKIES[p.id] || PERIOD_SKIES.dhuhr; return `<button type="button" aria-label="${p.name}" class="${p.id === activePeriod.id ? 'on' : ''}" onclick="stepPeriod(${i - periods.findIndex(x => x.id === activePeriod.id)})"><i style="background:linear-gradient(135deg,${k.top},${k.low})"></i></button>`; }).join('')}</div>
+            <div class="period-track" data-from="${lastSkyId || activePeriod.id}" data-active="${activePeriod.id}" style="--t:-${(Date.now() / 1000) % 3600}s">${periods.map(p => `<div class="period-sky ${p.id === activePeriod.id ? 'current' : ''}" data-id="${p.id}" onclick="pickPeriod('${p.id}')">${buildPeriodSky(p.id)}<div class="period-name">${p.icon} ${p.name} ${p.id === realPeriod.id ? '<span class="text-[9.5px] px-2 py-0.5 rounded-full" style="background:rgba(6,21,23,.6)">● الآن</span>' : ''}</div><div class="period-time">${p.timeRangeLabel}</div></div>`).join('')}</div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" onclick="stepPeriod(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold" style="background-color: var(--bg-subtle);">→ السابقة</button>
+              <button type="button" onclick="stepPeriod(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold" style="background-color: var(--bg-subtle);">التالية ←</button>
+            </div>
+            ${!isViewingRealPeriod ? `<div class="text-center"><button type="button" onclick="resetToCurrentPeriod()" class="px-3 py-1 rounded-full text-[10.5px] font-bold" style="background-color: var(--bg-subtle); color: var(--accent-primary);">العودة للفترة الحالية</button></div>` : ''}
+            <div class="p-2.5 rounded-xl space-y-1" style="background-color: var(--bg-subtle);">
+              <div class="flex justify-between text-[11px] font-bold"><span>إنجاز ${activePeriod.name}: ${toArabicDigits(periodDoneCount)}/${toArabicDigits(periodTasks.length)}</span><span>${toArabicDigits(periodProgressPct)}%</span></div>
+              <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: #D3DFDD;"><div class="h-full" style="width:${periodProgressPct}%; background-color:var(--accent-primary);"></div></div>
+            </div>
+            <div class="space-y-2">${tasksListHtml}</div>
+            <button type="button" onclick="openQuickAddModal(null, '${activePeriod.id}')" class="w-full py-2.5 btn-primary text-xs font-bold">+ إضافة مهمة مخصصة في ${activePeriod.name}</button>
+          </div>
+          <div id="quoteCard" class="quote-card space-y-3" style="--c:${quoteDomain.color};--t:-${(Date.now() - quoteShownAt) / 1000}s">
+            <b class="orb"></b><b class="orb two"></b>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">${quoteDomain.icon} إلهام ${quoteDomain.name}</span>
+              <div class="flex gap-1">
+                <button type="button" onclick="nextQuoteDomain(false)" class="px-2 py-1 rounded-lg text-[10px] font-bold" >جانب آخر ↻</button>
+                <button type="button" onclick="nextQuoteDomain(true)" class="px-2 py-1 rounded-lg text-[10px] font-bold" >🎲 عشوائي</button>
+              </div>
+            </div>
+            <p class="quote-text">«${currentQuote(quoteDomain)}»</p>
+            <div class="quote-bar"><i></i></div>
+          </div>
+        </div>
+      `;
+    }
+
+    const SUBTASK_IDEAS = {"time": ["تخطيط اليوم صباحاً", "مراجعة إنجاز اليوم", "تجهيز أولويات الغد", "تحديد ساعة بلا هاتف", "المراجعة الأسبوعية"], "spiritual": ["ورد القرآن", "أذكار الصباح والمساء", "صلاة الضحى", "قيام الليل", "صدقة اليوم"], "health": ["المشي ٣٠ دقيقة", "شرب الماء بانتظام", "تمارين الإطالة", "النوم المبكر", "وجبة صحية"], "educational": ["قراءة ١٠ صفحات", "درس في دورة", "مراجعة ما تعلمته", "تعلّم كلمات بلغة جديدة", "تلخيص مقال"], "career": ["إنجاز المهمة الأهم", "متابعة البريد والرسائل", "تطوير مهارة مهنية", "تحديث خطة العمل", "ترتيب ملفات العمل"], "personal": ["ترتيب الغرفة", "العناية بالمظهر", "كتابة هدف شخصي", "ممارسة عادة جديدة", "تجهيز ملابس الغد"], "psychological": ["تمرين تنفس هادئ", "كتابة ثلاثة أشياء للامتنان", "جلسة تأمل قصيرة", "تدوين المشاعر", "استراحة بلا شاشات"], "social": ["الاتصال بالوالدين", "زيارة قريب", "رسالة لصديق", "جلسة عائلية", "مساعدة شخص محتاج"], "financial": ["تسجيل مصروفات اليوم", "مراجعة الميزانية", "تخصيص مبلغ للادخار", "سداد الالتزامات", "قراءة في الوعي المالي"], "recreational": ["هواية مفضلة", "نزهة في الهواء الطلق", "قراءة حرة", "لعبة مع العائلة", "تجربة وصفة جديدة"]};
+    let openIdeasDomain = null;
+
+    function toggleIdeas(id) {
+      openIdeasDomain = openIdeasDomain === id ? null : id;
+      render();
+    }
+
+    function addIdea(domainId, index) {
+      const title = SUBTASK_IDEAS[domainId][index];
+      openQuickAddModal(domainId, null);
+      uiModal.quickDraft.title = title;
+      render();
+    }
+
+    function addIdeaNow(domainId, index) {
+      const title = SUBTASK_IDEAS[domainId][index];
+      quickAddSuggestedTask(title, getActiveHomePeriod().id, domainId);
+      render();
+    }
+
+    let domainFormOpen = false;
+    let newDomainName = '';
+    let subDraft = '';
+    let deleteArmed = null;
+
+    const cleanText = v => v.replace(/[<>"'`&\\]/g, '');
+
+    function addCustomDomain() {
+      const name = cleanText(newDomainName).trim();
+      if (!name) return showToast('اكتب اسم المهمة الرئيسية أولاً');
+      const domain = { id: 'custom_' + Date.now(), name, icon: '⭐', color: '#0F766E', custom: true,
+        measurementUnit: 'المهام المنجزة', quote: `خطوة صغيرة اليوم تقرّبك من إتمام «${name}».`,
+        defaultGoals: { daily: 'إنجاز مهام اليوم', weekly: 'مراجعة التقدم أسبوعياً', monthly: 'تحقيق تقدم واضح هذا الشهر' } };
+      state.customDomains = [...(state.customDomains || []), domain];
+      DOMAINS.push(domain);
+      newDomainName = '';
+      domainFormOpen = false;
+      openIdeasDomain = domain.id;
+      saveState();
+      render();
+    }
+
+    function addSubTask(domainId) {
+      const title = cleanText(subDraft).trim();
+      if (!title) return showToast('اكتب المهمة الفرعية أولاً');
+      subDraft = '';
+      quickAddSuggestedTask(title, getActiveHomePeriod().id, domainId);
+      saveState();
+      render();
+    }
+
+    // الضغطة الأولى تطلب التأكيد، والثانية تحذف
+    function removeCustomDomain(id) {
+      if (deleteArmed !== id) { deleteArmed = id; return render(); }
+      deleteArmed = null;
+      state.customDomains = (state.customDomains || []).filter(d => d.id !== id);
+      state.subtasks = state.subtasks.filter(t => t.domainId !== id);
+      const i = DOMAINS.findIndex(d => d.id === id);
+      if (i > -1) DOMAINS.splice(i, 1);
+      if (state.selectedReportDomainId === id) state.selectedReportDomainId = null;
+      saveState();
+      render();
+    }
+
+    function ideaRows(d) {
+      if (d.custom) return `<div class="flex gap-1.5">
+          <input aria-label="مهمة فرعية" value="${subDraft}" oninput="subDraft = cleanText(this.value)" onkeydown="if(event.key==='Enter') addSubTask('${d.id}')" placeholder="اكتب مهمة فرعية" class="flex-1 min-w-0 p-2 rounded-xl text-xs" style="background:var(--bg-subtle);" />
+          <button type="button" onclick="addSubTask('${d.id}')" class="px-3 rounded-xl text-[11px] font-bold" style="background:#0F766E;color:#fff;">+ إضافة</button>
+        </div>
+        <button type="button" onclick="openQuickAddModal('${d.id}', null)" class="w-full py-2 rounded-xl text-[11px] font-bold" style="border:1.5px dashed ${d.color};">إضافة مع تحديد الوقت والأولوية</button>
+        <button type="button" onclick="removeCustomDomain('${d.id}')" class="w-full py-1.5 rounded-xl text-[10.5px] font-bold" style="background:var(--danger-bg);color:var(--danger-text);">${deleteArmed === d.id ? 'اضغط مجدداً لحذفها مع مهامها' : 'حذف هذه المهمة الرئيسية'}</button>`;
+      const mine = state.subtasks.filter(t => t.domainId === d.id);
+      return (SUBTASK_IDEAS[d.id] || []).map((title, i) => {
+        const added = mine.some(t => t.title === title);
+        return `<div class="flex items-center gap-1.5 p-2 rounded-xl" style="background:var(--bg-subtle);">
+          <span class="flex-1 text-[11.5px] font-bold">${title}</span>
+          <button type="button" onclick="addIdea('${d.id}', ${i})" class="px-2 py-1 rounded-lg text-[10.5px] font-bold" style="background:var(--bg-card);">تخصيص</button>
+          <button type="button" ${added ? 'disabled' : ''} onclick="addIdeaNow('${d.id}', ${i})" class="px-2 py-1 rounded-lg text-[10.5px] font-bold" style="background:#0F766E;color:#fff;opacity:${added ? 0.55 : 1};">${added ? 'أضيفت ✓' : '+ إضافة'}</button>
+        </div>`;
+      }).join('') + `<button type="button" onclick="openQuickAddModal('${d.id}', null)" class="w-full py-2 rounded-xl text-[11px] font-bold" style="border:1.5px dashed ${d.color};">✎ اكتب مهمة خاصة بك</button>`;
+    }
+
+    function myTaskRows(mine) {
+      if (!mine.length) return '';
+      return `<div class="text-[11px] font-bold pt-1">مهامك في هذا الجانب</div>` + [...mine].sort((a, b) => timeToMinutes(a.time || '23:59') - timeToMinutes(b.time || '23:59')).map(st => `
+        <div class="p-2.5 rounded-xl space-y-1.5" style="border:1px solid var(--border-soft);">
+          <div class="text-xs font-bold">${st.title} ${isSubtaskDoneOnDay(st, state.selectedWeekDay) ? '<span style="color:var(--success-text);">✓</span>' : ''}</div>
+          <div class="text-[10.5px]" style="color:var(--text-muted);">🕒 ${formatTime12Ar(st.time)} • ⏱ ${toArabicDigits(st.duration || 20)} دقيقة</div>
+          <div class="flex gap-1">
+            <button type="button" onclick="openTaskPomodoro('${st.id}')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-bold" style="background:rgba(15,118,110,0.14);color:#0F766E;">🍅 بومودورو</button>
+            <button type="button" onclick="openEditSubtaskModal('${st.id}')" class="px-2 py-1 rounded-lg text-[10.5px] font-bold" style="background:var(--bg-subtle);">تعديل</button>
+            <button type="button" onclick="deleteSubtask('${st.id}')" class="px-2 py-1 rounded-lg text-[10.5px] font-bold" style="background:var(--danger-bg);color:var(--danger-text);">حذف</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderDomainCards() {
+      return `<div class="grid grid-cols-2 gap-2">${DOMAINS.map(d => {
+        const open = openIdeasDomain === d.id;
+        const mine = state.subtasks.filter(t => t.domainId === d.id);
+        return `<div class="card-warm overflow-hidden ${open ? 'col-span-2' : ''}" style="border-top:4px solid ${d.color};">
+          <button type="button" aria-expanded="${open}" onclick="toggleIdeas('${d.id}')" class="w-full p-3 flex items-center justify-between gap-1 text-right">
+            <span class="text-xs font-bold">${d.icon} ${d.name}<small class="block text-[10px]" style="color:var(--text-muted);">${toArabicDigits(mine.length)} مهام</small></span>
+            <span aria-hidden="true">${open ? '▲' : '▼'}</span>
+          </button>
+          ${open ? `<div class="px-3 pb-3 space-y-1.5">${ideaRows(d)}${myTaskRows(mine)}</div>` : ''}
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    function renderListsTab() {
+      return `
+        <div class="space-y-3.5 animate-fade-up">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-[#12292B]">📋 قوائم مهامي وجوانبي</h2>
+              <p class="text-[10.5px] text-[#546E6C]">إدارة وتنظيم المهام وربطها بفترات اليوم</p>
+            </div>
+            <button type="button" aria-expanded="${domainFormOpen}" onclick="domainFormOpen = !domainFormOpen; render();" class="px-3.5 py-2 btn-primary text-xs font-bold">+ مهمة رئيسية</button>
+          </div>
+          ${domainFormOpen ? `<div class="card-warm p-3 space-y-2">
+            <label for="newDomainName" class="block text-[11px] font-bold">اسم المهمة الرئيسية</label>
+            <input id="newDomainName" maxlength="30" value="${newDomainName}" oninput="newDomainName = cleanText(this.value)" onkeydown="if(event.key==='Enter') addCustomDomain()" placeholder="مثال: مشروع التخرج" class="w-full p-2.5 rounded-xl text-xs" style="background:var(--bg-subtle);" />
+            <button type="button" onclick="addCustomDomain()" class="w-full py-2 btn-primary text-xs font-bold">إضافة</button>
+          </div>` : ''}
+          ${renderDomainCards()}
+        </div>
+      `;
+    }
+
+    function renderPeriodSwitch() {
+      const current = state.reportPeriod || 'daily';
+      return `<div class="grid grid-cols-3 gap-1.5 no-print">${[['daily', 'يومي'], ['weekly', 'أسبوعي'], ['monthly', 'شهري']].map(([k, label]) => `<button type="button" aria-pressed="${k === current}" onclick="setReportPeriod('${k}')" class="py-2 rounded-xl text-xs font-bold" style="background-color:${k === current ? 'var(--accent-primary)' : 'var(--bg-card)'}; color:${k === current ? '#fff' : 'var(--text-primary)'};">${label}</button>`).join('')}</div>`;
+    }
+
+    function renderReportsTab() {
+      const selDom = state.selectedReportDomainId;
+      const period = state.reportPeriod || 'daily';
+      if (selDom && selDom !== 'all') return renderSingleDomainStructuredReport(selDom, period, state.selectedWeekDay);
+      const overall = computeDomainPeriodMetrics('all', period);
+      return `
+        <div class="space-y-3.5 animate-fade-up">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-[#12292B]">📊 تقاريري ولوحة التوازن</h2>
+              <p class="text-[10.5px] text-[#546E6C]">معدل الإنجاز العام: ${toArabicDigits(overall.rate)}%</p>
+            </div>
+            <button type="button" onclick="exportOrPrintReport()" class="px-3 py-2 btn-primary text-xs font-bold">📄 التقرير الشامل</button>
+          </div>
+          ${renderPeriodSwitch()}
+          <div class="grid grid-cols-2 gap-2.5">
+            ${DOMAINS.map(d => {
+              const dm = computeDomainPeriodMetrics(d.id, period);
+              return `
+                <button type="button" onclick="openDomainDetailedReport('${d.id}')" class="card-warm p-3 text-right space-y-1.5">
+                  <div class="flex justify-between text-xs font-bold"><span>${d.icon} ${d.name.replace('الجانب ', '')}</span><span style="color:var(--accent-primary);">${toArabicDigits(dm.rate)}%</span></div>
+                  <div class="w-full h-2 rounded-full overflow-hidden" style="background-color:var(--bg-subtle);"><div class="h-full" style="width:${dm.rate}%; background-color:${d.color};"></div></div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAssistantTab() {
+      return `
+        <div class="space-y-3 animate-fade-up">
+          <div class="card-warm p-3.5"><h2 class="text-sm font-bold">🤖 المساعد الشخصي الذكي</h2></div>
+          <div class="space-y-2 max-h-[48vh] overflow-y-auto">
+            ${state.assistantMessages.map(msg => `
+              <div class="flex ${msg.role === 'user' ? 'justify-start' : 'justify-end'}">
+                <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs" style="background-color:${msg.role === 'user' ? '#1F4A47' : 'var(--bg-card)'}; color:${msg.role === 'user' ? '#FFF' : 'var(--text-primary)'};">${msg.text}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="card-warm p-2 flex gap-2">
+            <input id="assistantInput" type="text" onkeydown="if(event.key==='Enter') sendAssistantMessage()" placeholder="اكتب سؤالك..." class="flex-1 px-3 py-2 rounded-xl text-xs outline-none" style="background-color:var(--bg-subtle);" />
+            <button type="button" onclick="sendAssistantMessage()" class="px-4 py-2 btn-primary text-xs font-bold">إرسال</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderModals() {
+      let html = '';
+      if (uiModal.quickAddOpen && uiModal.quickDraft) {
+        const d = uiModal.quickDraft;
+        html += `
+          <div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2" style="background-color: rgba(6, 21, 23, 0.55);">
+            <div id="quickAddModalScrollBox" class="w-full max-w-[460px] max-h-[90vh] overflow-y-auto rounded-3xl p-4 space-y-3 shadow-2xl" style="background-color: #EFE7DB;">
+              <div class="flex items-center justify-between"><h3 class="text-sm font-bold">${uiModal.editSubtaskId ? 'تعديل المهمة' : 'إضافة مهمة جديدة'}</h3><button type="button" onclick="closeQuickAddModal()" class="w-8 h-8 rounded-full font-bold" style="background-color:var(--bg-card);">✕</button></div>
+              <div class="card-warm p-3 space-y-2">
+                <select onchange="updateDraftField('domainId', this.value)" class="w-full py-2 px-3 rounded-xl text-xs font-bold" style="background-color:var(--bg-subtle);">
+                  ${DOMAINS.map(dom => `<option value="${dom.id}" ${dom.id === d.domainId ? 'selected' : ''}>${dom.icon} ${dom.name}</option>`).join('')}
+                </select>
+                <input type="text" value="${d.title.replace(/"/g, '&quot;')}" oninput="uiModal.quickDraft.title = this.value" placeholder="عنوان المهمة" class="w-full px-3 py-2 rounded-xl text-xs font-bold" style="background-color:var(--bg-subtle);" />
+                <div class="grid grid-cols-2 gap-1.5">
+                  ${PRIORITY_MATRIX_OPTIONS.map(opt => `<button type="button" onclick="updateDraftField('priorityMatrix', '${opt}')" class="py-2 px-2 rounded-xl text-[11px] font-bold" style="background-color:${d.priorityMatrix === opt ? '#0F766E' : 'var(--bg-subtle)'}; color:${d.priorityMatrix === opt ? '#FFF' : 'var(--text-primary)'};">${opt}</button>`).join('')}
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="card-warm p-3 space-y-1.5 text-center">
+                  <div class="text-[11px] font-bold">الوقت: ${formatTime12Ar(d.time)}</div>
+                  <button type="button" onclick="openClockPicker()" class="w-full py-1.5 rounded-xl text-[11px] font-bold" style="background-color:var(--bg-subtle);">ضبط الساعة 🕒</button>
+                </div>
+                <div class="card-warm p-3 space-y-1.5 text-center">
+                  <div class="text-[11px] font-bold">المدة: ${toArabicDigits(d.duration)} دقيقة</div>
+                  <div class="grid grid-cols-2 gap-1">
+                    <button type="button" onclick="adjustDraftDuration(-5)" class="py-1 rounded-lg text-xs font-bold" style="background-color:var(--bg-subtle);">-5</button>
+                    <button type="button" onclick="adjustDraftDuration(5)" class="py-1 rounded-lg text-xs font-bold" style="background-color:var(--bg-subtle);">+5</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-warm p-3 space-y-1.5">
+                <input type="text" value="${(d.stdHigh || '').replace(/"/g, '&quot;')}" oninput="uiModal.quickDraft.stdHigh = this.value" placeholder="معيار المرتفع" class="w-full px-3 py-2 rounded-xl text-xs" style="background-color:var(--success-bg);" />
+                <input type="text" value="${(d.stdMid || '').replace(/"/g, '&quot;')}" oninput="uiModal.quickDraft.stdMid = this.value" placeholder="معيار المتوسط" class="w-full px-3 py-2 rounded-xl text-xs" style="background-color:var(--warn-bg);" />
+                <input type="text" value="${(d.stdLow || '').replace(/"/g, '&quot;')}" oninput="uiModal.quickDraft.stdLow = this.value" placeholder="معيار المنخفض" class="w-full px-3 py-2 rounded-xl text-xs" style="background-color:var(--bg-subtle);" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="saveQuickSubtask()" class="py-3 btn-primary text-xs font-bold">حفظ المهمة ✓</button>
+                <button type="button" onclick="closeQuickAddModal()" class="py-3 rounded-2xl text-xs font-bold" style="background-color:var(--bg-card);">إلغاء</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (uiModal.clockPickerOpen) {
+        const hours = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+        const minutesAll = Array.from({ length: 60 }, (_, i) => i);
+        const itemH = 36, padV = itemH * 2;
+        html += `
+          <div class="fixed inset-0 z-[60] flex items-center justify-center p-3" style="background-color: rgba(6, 21, 23, 0.65);">
+            <div class="w-full max-w-[360px] rounded-3xl p-4 space-y-3" style="background-color: var(--bg-card);">
+              <div class="flex justify-between items-center"><span class="font-bold text-sm">ضبط الوقت</span><span id="wheelTimeReadout" class="font-bold text-sm" style="color:#0F766E;">${toArabicDigits(uiModal.clockHour)}:${toArabicDigits(String(uiModal.clockMinute).padStart(2, '0'))} ${uiModal.clockPeriod}</span></div>
+              <div class="relative grid grid-cols-3 rounded-2xl overflow-hidden" style="height:${itemH * 5}px; background-color:var(--bg-subtle);" dir="ltr">
+                <div aria-hidden="true" style="position:absolute;left:8px;right:8px;top:${padV}px;height:${itemH}px;border-radius:12px;background:rgba(15,118,110,0.16);border:1.5px solid rgba(15,118,110,0.55);pointer-events:none;"></div>
+                <div data-wheel-col="period" data-item-h="${itemH}" data-max-idx="1" class="overflow-y-auto no-scrollbar" style="scroll-snap-type:y mandatory; padding:${padV}px 0;">${['ص', 'م'].map(p => `<div onclick="scrollWheelToValue('period','${p}')" class="flex items-center justify-center font-bold" style="height:${itemH}px;scroll-snap-align:center;">${p}</div>`).join('')}</div>
+                <div data-wheel-col="hour" data-item-h="${itemH}" data-max-idx="11" class="overflow-y-auto no-scrollbar" style="scroll-snap-type:y mandatory; padding:${padV}px 0;">${hours.map(h => `<div onclick="scrollWheelToValue('hour',${h})" class="flex items-center justify-center font-bold" style="height:${itemH}px;scroll-snap-align:center;">${toArabicDigits(h)}</div>`).join('')}</div>
+                <div data-wheel-col="minute" data-item-h="${itemH}" data-max-idx="59" class="overflow-y-auto no-scrollbar" style="scroll-snap-type:y mandatory; padding:${padV}px 0;">${minutesAll.map(m => `<div onclick="scrollWheelToValue('minute',${m})" class="flex items-center justify-center font-bold" style="height:${itemH}px;scroll-snap-align:center;">${toArabicDigits(String(m).padStart(2, '0'))}</div>`).join('')}</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="confirmClockPicker()" class="py-2.5 btn-primary text-xs font-bold">اعتماد ✓</button>
+                <button type="button" onclick="closeClockPicker()" class="py-2.5 rounded-xl text-xs font-bold" style="background-color:var(--bg-subtle);">إلغاء</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (uiModal.completeModalTaskId) {
+        const st = state.subtasks.find(t => t.id === uiModal.completeModalTaskId);
+        if (st) {
+          const levels = [
+            { key: 'high', label: 'مستوى مرتفع', desc: getTaskLevelStandard(st, 'high'), bg: 'var(--success-bg)', color: 'var(--success-text)' },
+            { key: 'mid', label: 'مستوى متوسط', desc: getTaskLevelStandard(st, 'mid'), bg: 'var(--warn-bg)', color: 'var(--warn-text)' },
+            { key: 'low', label: 'مستوى منخفض', desc: getTaskLevelStandard(st, 'low'), bg: 'var(--bg-subtle)', color: 'var(--text-primary)' }
+          ];
+          html += `
+            <div class="fixed inset-0 z-[70] flex items-center justify-center p-4" style="background-color: rgba(6, 21, 23, 0.55);">
+              <div class="w-full max-w-[380px] rounded-3xl p-4 space-y-3" style="background-color: var(--bg-card);">
+                <h3 class="text-sm font-bold">تسجيل إنجاز: ${st.title}</h3>
+                <div class="space-y-2">
+                  ${levels.map(l => `<button type="button" onclick="uiModal.completeSelectedLevel='${l.key}'; render();" class="w-full p-3 rounded-2xl text-right flex justify-between" style="background-color:${l.bg}; color:${l.color}; border:2px solid ${uiModal.completeSelectedLevel === l.key ? '#1F4A47' : 'transparent'};"><div><div class="text-xs font-bold">${l.label}</div><div class="text-[10.5px]">${l.desc}</div></div><span>${uiModal.completeSelectedLevel === l.key ? '●' : '○'}</span></button>`).join('')}
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="confirmCompleteTask()" class="py-2.5 btn-primary text-xs font-bold">تأكيد الإنجاز ✓</button>
+                  <button type="button" onclick="uiModal.completeModalTaskId=null; render();" class="py-2.5 rounded-xl text-xs font-bold" style="background-color:var(--bg-subtle);">إلغاء</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (uiModal.skipModalTaskId) {
+        const st = state.subtasks.find(t => t.id === uiModal.skipModalTaskId);
+        if (st) {
+          const reasons = (st.customSkipReasons && st.customSkipReasons.length) ? st.customSkipReasons : DEFAULT_SKIP_REASONS.slice(0, 6);
+          html += `
+            <div class="fixed inset-0 z-[70] flex items-center justify-center p-4" style="background-color: rgba(6, 21, 23, 0.55);">
+              <div class="w-full max-w-[380px] rounded-3xl p-4 space-y-3" style="background-color: var(--bg-card);">
+                <h3 class="text-sm font-bold">سبب عدم إنجاز: ${st.title}</h3>
+                <div class="flex flex-wrap gap-1.5">${reasons.map(r => `<button type="button" onclick="uiModal.skipSelectedReason='${r}'; render();" class="px-3 py-1.5 rounded-xl text-xs font-bold" style="background-color:${uiModal.skipSelectedReason === r ? '#0F766E' : 'var(--bg-subtle)'}; color:${uiModal.skipSelectedReason === r ? '#FFF' : 'var(--text-primary)'};">${r}</button>`).join('')}</div>
+                <input type="text" value="${uiModal.skipCustomText.replace(/"/g, '&quot;')}" oninput="uiModal.skipCustomText=this.value" placeholder="سبب آخر..." class="w-full px-3 py-2 rounded-xl text-xs" style="background-color:var(--bg-subtle);" />
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="confirmSkipTask()" class="py-2.5 btn-brown text-xs font-bold">حفظ السبب</button>
+                  <button type="button" onclick="uiModal.skipModalTaskId=null; render();" class="py-2.5 rounded-xl text-xs font-bold" style="background-color:var(--bg-subtle);">إلغاء</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (uiModal.settingsOpen) {
+        html += `
+          <div class="fixed inset-0 z-[70] flex items-center justify-center p-4" style="background-color: rgba(6, 21, 23, 0.55);">
+            <div class="w-full max-w-[380px] rounded-3xl p-4 space-y-3" style="background-color: var(--bg-card);">
+              <div class="flex justify-between items-center"><h3 class="text-sm font-bold">إعدادات إيقاعي</h3><button type="button" onclick="uiModal.settingsOpen=false; render();" class="w-7 h-7 rounded-full font-bold" style="background-color:var(--bg-subtle);">✕</button></div>
+              <input type="text" value="${(state.userName || '').replace(/"/g, '&quot;')}" oninput="state.userName=this.value; saveState();" placeholder="الاسم الشخصي..." class="w-full px-3 py-2 rounded-xl text-xs" style="background-color:var(--bg-subtle);" />
+              <div class="flex justify-between items-center"><span class="text-xs font-bold">المؤثرات الصوتية</span><button type="button" onclick="state.soundEnabled = state.soundEnabled === false ? true : false; saveState(); render();" class="px-3 py-1 rounded-xl text-xs font-bold" style="background-color:${state.soundEnabled !== false ? '#246A35' : 'var(--bg-subtle)'}; color:${state.soundEnabled !== false ? '#FFF' : 'var(--text-muted)'};">${state.soundEnabled !== false ? 'مفعّلة 🔊' : 'مكتومة 🔇'}</button></div>
+              <button type="button" onclick="uiModal.settingsOpen=false; render();" class="w-full py-2.5 btn-primary text-xs font-bold">حفظ وإغلاق</button>
+            </div>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function render(options = {}) {
+      const app = document.getElementById('app');
+      if (!app) return;
+      const prevModalBox = document.getElementById('quickAddModalScrollBox');
+      const savedModalScrollTop = prevModalBox ? prevModalBox.scrollTop : 0;
+      const savedWindowScrollY = window.scrollY || 0;
+
+      const dayStripHtml = WEEK_DAYS.map(d => {
+        const active = d.key === state.selectedWeekDay;
+        return `<button type="button" aria-pressed="${active}" onclick="selectWeekDay('${d.key}')" class="py-2 rounded-2xl text-[11px] font-bold flex flex-col items-center" style="background-color:${active ? '#0F766E' : 'var(--bg-card)'}; color:${active ? '#FFF' : 'var(--text-primary)'}; border:1px solid ${active ? '#0F766E' : 'var(--border-soft)'};"><span>${d.short}</span>${active ? '<span class="w-1.5 h-1.5 rounded-full bg-white mt-0.5"></span>' : ''}</button>`;
+      }).join('');
+
+      let mainBodyHtml = '';
+      if (state.activeTab === 'home') mainBodyHtml = renderHomeTab();
+      else if (state.activeTab === 'lists') mainBodyHtml = renderListsTab();
+      else if (state.activeTab === 'reports') mainBodyHtml = renderReportsTab();
+      else if (state.activeTab === 'assistant') mainBodyHtml = renderAssistantTab();
+
+      const navItems = [
+        { key: 'home', label: 'الرئيسية', icon: '🏠' },
+        { key: 'lists', label: 'قوائمي', icon: '📋' },
+        { key: 'reports', label: 'تقاريري', icon: '📊' },
+        { key: 'assistant', label: 'المساعد', icon: '🤖' }
+      ];
+
+      document.body.dataset.period = getCurrentRealPeriod().id;
+      setTimeout(setupPeriodTrack, 0);
+      setTimeout(fitBottomSpace, 50);
+
+      app.innerHTML = `
+        <header class="px-4 pt-4 pb-2.5 flex items-center justify-between no-print">
+          <div class="flex items-center gap-2">
+            <span class="font-brand text-3xl leading-none text-[#FFFFFF]">إيقاعي</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold" style="background-color:rgba(255,255,255,0.14); color:#D5E8E4;">مساعدي الشخصي</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="requestNotificationPermissionAndNotify(false)" class="w-9 h-9 rounded-2xl flex items-center justify-center text-sm" style="background-color:var(--bg-card);">🔔</button>
+            <button type="button" onclick="uiModal.settingsOpen=true; render();" class="w-9 h-9 rounded-2xl flex items-center justify-center text-sm" style="background-color:var(--bg-card);">⚙️</button>
+          </div>
+        </header>
+        <section class="px-4 pb-3 no-print"><div class="grid grid-cols-7 gap-1.5">${dayStripHtml}</div></section>
+        <main class="px-4">${mainBodyHtml}</main>
+        ${renderFloatingPomodoroBar()}
+        <nav class="fixed bottom-0 left-0 right-0 z-40 no-print" style="max-width:480px; margin:0 auto; background-color:var(--bg-card); border-top:1.5px solid var(--border-soft);">
+          <div class="grid grid-cols-4 py-2 px-2">
+            ${navItems.map(item => `<button type="button" onclick="setActiveTab('${item.key}')" class="flex flex-col items-center py-1 rounded-2xl" style="color:${state.activeTab === item.key ? '#0F766E' : 'var(--text-muted)'}; background-color:${state.activeTab === item.key ? 'var(--bg-subtle)' : 'transparent'};"><span class="text-base">${item.icon}</span><span class="text-[11px] font-bold mt-0.5">${item.label}</span></button>`).join('')}
+          </div>
+        </nav>
+        ${uiModal.toastText ? `<div class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg" style="background-color:#12292B; color:#FFF;">${uiModal.toastText}</div>` : ''}
+        ${renderPomodoroScreenOverlay()}
+        ${renderModals()}
+      `;
+
+      if (savedModalScrollTop > 0) {
+        const nextModalBox = document.getElementById('quickAddModalScrollBox');
+        if (nextModalBox) nextModalBox.scrollTop = savedModalScrollTop;
+      }
+      if (options.preserveModalScroll && savedWindowScrollY > 0) window.scrollTo(0, savedWindowScrollY);
+
+      if (uiModal.clockPickerOpen) {
+        const hoursList = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+        const pCol = document.querySelector('[data-wheel-col="period"]');
+        const hCol = document.querySelector('[data-wheel-col="hour"]');
+        const mCol = document.querySelector('[data-wheel-col="minute"]');
+        if (pCol) pCol.scrollTop = (uiModal.clockPeriod === 'م' ? 1 : 0) * 36;
+        if (hCol) hCol.scrollTop = Math.max(0, hoursList.indexOf(Number(uiModal.clockHour))) * 36;
+        if (mCol) mCol.scrollTop = Math.max(0, Math.min(59, Number(uiModal.clockMinute))) * 36;
+        bindWheelColumns();
+      }
+
+      syncPomodoroDomDirect();
+      if (pomodoroState.isRunning) startPomodoroRafLoop();
+    }
+
+    function checkTaskReminders() {
+      const today = getTodayDayKey();
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      state.subtasks.forEach(st => {
+        if (!st.hasTime || !isSubtaskScheduledOnDay(st, today) || getTaskDayRecord(st, today)) return;
+        const left = timeToMinutes(st.time) - nowMin;
+        const key = `${st.id}_${dateKeyFor(today)}_${st.time}`;
+        if (st.notifyBefore !== false && left > 0 && left <= 10) triggerTaskReminder('تذكير بمهمة قادمة', `«${st.title}» الساعة ${formatTime12Ar(st.time)}`, `before_${key}`);
+        if (st.notifyAtStart !== false && left <= 0 && left > -2) triggerTaskReminder('حان وقت المهمة', `«${st.title}»`, `start_${key}`);
+      });
+    }
+
+    window.onload = function () {
+      setupEmbeddedPwaManifest();
+      render();
+      if (reminderIntervalId) clearInterval(reminderIntervalId);
+      reminderIntervalId = setInterval(() => {
+        checkTaskReminders();
+        if (!window.claude && Date.now() - (state.weatherCheckedAt || 0) > 1800000) { state.weatherCheckedAt = Date.now(); updateWeatherAuto(); }
+        if (pomodoroState.isRunning && getPomodoroRemainingSeconds() <= 0) {
+          handlePomodoroSessionFinished();
+        }
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
